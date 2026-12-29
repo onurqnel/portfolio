@@ -57,7 +57,7 @@ export const experience: Experience[] = [
     {
         organisation: 'uOttawa Lab2Life',
         role: 'Web Developer',
-        type: 'Student Club',
+        type: 'Student Club · Volunteer',
         dates: 'Sep 2025 – Dec 2025',
         summary: 'Built the club’s web app, where students can join, read career articles, listen to podcasts, and find events.',
         tech: ['JavaScript', 'Next.js', 'React', 'Tailwind CSS', 'Supabase', 'Vercel'],
