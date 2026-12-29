@@ -99,25 +99,25 @@ export const skills: { area: string; items: Skill[] }[] = [
     {
         area: 'AI',
         items: [
-            { name: 'AI agents', icon: 'mdi:robot-outline' },
-            { name: 'Tool calling', icon: 'mdi:wrench-outline' },
+            { name: 'AI Agents', icon: 'mdi:robot-outline' },
+            { name: 'Tool Calling', icon: 'mdi:wrench-outline' },
             { name: 'RAG', icon: 'mdi:text-search' },
             { name: 'MCP', icon: 'mcp' },
-            { name: 'Structured outputs', icon: 'mdi:code-json' },
-            { name: 'LLM evaluation', icon: 'mdi:clipboard-check-outline' },
+            { name: 'Structured Outputs', icon: 'mdi:code-json' },
+            { name: 'LLM Evaluation', icon: 'mdi:clipboard-check-outline' },
             { name: 'LangGraph', icon: 'langgraph' },
             { name: 'LangChain', icon: 'logos:langchain-icon', color: 'dark:fill-white' },
             { name: 'n8n', icon: 'logos:n8n-icon' },
         ],
     },
     {
-        area: 'Backend and data',
+        area: 'Backend and Data',
         items: [
             { name: 'FastAPI', icon: 'logos:fastapi-icon' },
             { name: 'Node.js', icon: 'logos:nodejs-icon' },
             { name: 'REST APIs', icon: 'mdi:api' },
             { name: 'PostgreSQL', icon: 'logos:postgresql' },
-            { name: 'Vector databases', icon: 'mdi:database-search-outline' },
+            { name: 'Vector Databases', icon: 'mdi:database-search-outline' },
             { name: 'Pandas', icon: 'pandas', color: 'text-[#130754] dark:text-white' },
         ],
     },
@@ -140,7 +140,7 @@ export const skills: { area: string; items: Skill[] }[] = [
         ],
     },
     {
-        area: 'Testing and delivery',
+        area: 'Testing and Delivery',
         items: [
             { name: 'Docker', icon: 'logos:docker-icon' },
             { name: 'Kubernetes', icon: 'logos:kubernetes' },
