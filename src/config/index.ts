@@ -86,11 +86,68 @@ export const education: Education[] = [
     },
 ];
 
-// Every skill here is used in at least one of the public repositories.
-export const skills = [
-    { area: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL'] },
-    { area: 'Backend and data', items: ['FastAPI', 'Jakarta EE', 'PostgreSQL', 'MySQL', 'Prisma'] },
-    { area: 'Frontend', items: ['React', 'Next.js', 'Astro', 'Tailwind CSS'] },
-    { area: 'AI', items: ['LLM tool calling', 'Structured output', 'Evaluation tasks', 'n8n'] },
-    { area: 'Testing and delivery', items: ['pytest', 'JUnit', 'Playwright', 'Docker', 'GitHub Actions'] },
+// The icons in `logos:` have their own colours, and the others take the text
+// colour. Ideas without a logo, such as RAG, use a plain `mdi:` icon.
+interface Skill {
+    name: string;
+    icon: string;
+    /** Colours for a logo that is too dark to see in dark mode. */
+    color?: string;
+}
+
+export const skills: { area: string; items: Skill[] }[] = [
+    {
+        area: 'AI',
+        items: [
+            { name: 'AI agents', icon: 'mdi:robot-outline' },
+            { name: 'Tool calling', icon: 'mdi:wrench-outline' },
+            { name: 'RAG', icon: 'mdi:text-search' },
+            { name: 'MCP', icon: 'mcp' },
+            { name: 'Structured outputs', icon: 'mdi:code-json' },
+            { name: 'LLM evaluation', icon: 'mdi:clipboard-check-outline' },
+            { name: 'LangGraph', icon: 'langgraph' },
+            { name: 'LangChain', icon: 'logos:langchain-icon', color: 'dark:fill-white' },
+            { name: 'n8n', icon: 'logos:n8n-icon' },
+        ],
+    },
+    {
+        area: 'Backend and data',
+        items: [
+            { name: 'FastAPI', icon: 'logos:fastapi-icon' },
+            { name: 'Node.js', icon: 'logos:nodejs-icon' },
+            { name: 'REST APIs', icon: 'mdi:api' },
+            { name: 'PostgreSQL', icon: 'logos:postgresql' },
+            { name: 'Vector databases', icon: 'mdi:database-search-outline' },
+            { name: 'Pandas', icon: 'pandas', color: 'text-[#130754] dark:text-white' },
+        ],
+    },
+    {
+        area: 'Languages',
+        items: [
+            { name: 'Python', icon: 'logos:python' },
+            { name: 'TypeScript', icon: 'logos:typescript-icon' },
+            { name: 'JavaScript', icon: 'logos:javascript' },
+            { name: 'Java', icon: 'logos:java' },
+            { name: 'SQL', icon: 'mdi:database-outline' },
+        ],
+    },
+    {
+        area: 'Frontend',
+        items: [
+            { name: 'React', icon: 'logos:react' },
+            { name: 'Next.js', icon: 'logos:nextjs-icon', color: 'dark:invert' },
+            { name: 'Tailwind CSS', icon: 'logos:tailwindcss-icon' },
+        ],
+    },
+    {
+        area: 'Testing and delivery',
+        items: [
+            { name: 'Docker', icon: 'logos:docker-icon' },
+            { name: 'Kubernetes', icon: 'logos:kubernetes' },
+            { name: 'GitHub Actions', icon: 'logos:github-actions' },
+            { name: 'Linux', icon: 'logos:linux-tux' },
+            { name: 'pytest', icon: 'pytest' },
+            { name: 'Playwright', icon: 'logos:playwright' },
+        ],
+    },
 ];
