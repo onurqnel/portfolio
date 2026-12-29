@@ -13,7 +13,7 @@ import portrait from "~/assets/onur-onel.jpeg";
 
 const profiles = config.social.filter(({ name }) => name !== "X");
 const sections = [
-  { id: "projects", title: "Selected projects" },
+  { id: "projects", title: "Projects" },
   ...(experience.length > 0 ? [{ id: "experience", title: "Experience" }] : []),
   { id: "education", title: "Education" },
   { id: "skills", title: "Skills" },
@@ -63,25 +63,26 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
       {profiles.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
     </div>
 
-    <Heading id="projects">Selected projects</Heading>
-    <div class={grid}>
+    <Heading id="projects">Projects</Heading>
+    <div class={`${grid} gap-y-12`}>
       {
         selected.map((project) => (
-          <div>
+          <div class="flex flex-col">
+            <h3 class={name}>{project.name}</h3>
+            <div class="mb-4 flex items-end justify-between gap-4">
+              <p class={detail}>{project.summary}</p>
+              <Button href={`/projects/#${projectId(project)}`} variant="text" arrow="right" class="flex-none" aria-label={`Read more: ${project.name}`}>Read more</Button>
+            </div>
+            {/* At the bottom, so images in the same row line up when one text is longer. */}
             {project.image && (
               <Image
                 src={project.image.src}
                 alt={project.image.alt}
                 widths={[400, 800]}
                 sizes="(min-width: 1024px) 384px, (min-width: 640px) 45vw, 92vw"
-                class="mb-6 aspect-video w-full rounded-2xl bg-zinc-900 object-cover object-left-top text-sm text-zinc-400 shadow-md ring-1 ring-zinc-900/10 dark:ring-white/10"
+                class="mt-auto aspect-video w-full rounded-2xl bg-zinc-900 object-cover object-left-top text-sm text-zinc-400 shadow-md ring-1 ring-zinc-900/10 dark:ring-white/10"
               />
             )}
-            <h3 class={name}>{project.name}</h3>
-            <p class={detail}>{project.summary}</p>
-            <p class="mt-4">
-              <Button href={`/projects/#${projectId(project)}`} variant="text" arrow="right" aria-label={`Read more: ${project.name}`}>Read more</Button>
-            </p>
           </div>
         ))
       }
