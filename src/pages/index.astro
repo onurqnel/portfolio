@@ -11,7 +11,6 @@ import { config, education, email, experience, skills } from "~config";
 import { projectId, selected } from "~config/projects";
 import portrait from "~/assets/onur-onel.jpeg";
 
-const profiles = config.social.filter(({ name }) => name !== "X");
 const sections = [
   { id: "projects", title: "Projects" },
   ...(experience.length > 0 ? [{ id: "experience", title: "Experience" }] : []),
@@ -86,7 +85,7 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
       />
     </div>
     <div class="not-prose mt-6 mb-16 flex flex-wrap gap-3">
-      {profiles.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
+      {config.social.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
     </div>
 
     <Heading id="projects">Projects</Heading>
@@ -191,12 +190,11 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
 
     <Heading id="contact">Contact</Heading>
     <p class="lead">
-      If you are hiring, or want to ask how one of these projects works,
-      please write to me.
+      Let's get in touch! You can reach me by email or on LinkedIn.
     </p>
     <div class="not-prose flex flex-wrap gap-3">
-      <Button href={email && `mailto:${email}`}>{email || "Email address"}</Button>
-      {config.social.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
+      <Button href={`mailto:${email}`} icon="mdi:email-outline">{email}</Button>
+      {config.social.filter(({ name }) => name === "LinkedIn").map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
     </div>
   </Prose>
 </Layout>

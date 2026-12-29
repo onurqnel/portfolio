@@ -1,7 +1,6 @@
 ---
 title: Probability
 author: Onur Onel
-description: "Introduction to Probability" 
 ---
 
 A **deterministic model** predicts the outcome of an experiment with certainty for example:

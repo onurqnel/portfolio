@@ -25,13 +25,12 @@ const sections = headings
 
 <Layout
   title={`${entry.data.title} Notes | Onur Onel`}
-  description={`${entry.data.description}. Course notes by Onur Onel covering ${sections.slice(0, 3).map(({ title }) => title.toLowerCase()).join(", ")} and more.`}
+  description={`${entry.data.title} course notes by Onur Onel, covering ${sections.slice(0, 3).map(({ title }) => title.toLowerCase()).join(", ")} and more.`}
   sections={sections}
   narrow
 >
   <Prose>
-    <h1>{entry.data.title}</h1>
-    <p class="lead">{entry.data.description}</p>
+    <h1 class="mb-10!">{entry.data.title}</h1>
     <Content />
   </Prose>
 </Layout>

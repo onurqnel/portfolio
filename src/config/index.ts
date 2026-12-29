@@ -24,18 +24,11 @@ export const config: Config = {
             name: 'LinkedIn',
             icon: 'mdi:linkedin',
             url: 'https://www.linkedin.com/in/onuronel13/'
-        },
-        {
-            name: 'X',
-            icon: 'x',
-            url: 'https://x.com/honoronel'
         }
     ],
 };
 
-// PLACEHOLDER: empty until confirmed, and the site shows a dashed placeholder
-// where it goes.
-export const email = '';
+export const email = 'oonel101@uottawa.ca';
 
 export interface Experience {
     organisation: string;

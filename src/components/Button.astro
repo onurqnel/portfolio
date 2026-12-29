@@ -2,7 +2,6 @@
 import { Icon } from "astro-icon/components";
 
 interface Props {
-  /** Leave empty to show a placeholder that is clearly not a link. */
   href: string;
   variant?: keyof typeof variants;
   arrow?: "left" | "right";
@@ -31,31 +30,17 @@ const arrowClass = [
 ];
 ---
 
-{
-  href ? (
-    <a href={href} class:list={[shape, variants[variant], className]} {...rest}>
-      {arrow === "left" && (
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class:list={arrowClass}>
-          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d={arrowPath} />
-        </svg>
-      )}
-      {icon && <Icon name={icon} class="mt-1 mr-1 -ml-0.5 h-4 w-4" />}
-      <slot />
-      {arrow === "right" && (
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class:list={arrowClass}>
-          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d={arrowPath} />
-        </svg>
-      )}
-    </a>
-  ) : (
-    <span
-      class:list={[
-        shape,
-        "rounded-full border border-dashed border-zinc-400 px-3 py-[3px] text-zinc-600 dark:border-zinc-600 dark:text-zinc-400",
-        className,
-      ]}
-    >
-      [Placeholder: <slot />]
-    </span>
-  )
-}
+<a href={href} class:list={[shape, variants[variant], className]} {...rest}>
+  {arrow === "left" && (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class:list={arrowClass}>
+      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d={arrowPath} />
+    </svg>
+  )}
+  {icon && <Icon name={icon} class="mt-1 mr-1 -ml-0.5 h-4 w-4" />}
+  <slot />
+  {arrow === "right" && (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class:list={arrowClass}>
+      <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d={arrowPath} />
+    </svg>
+  )}
+</a>

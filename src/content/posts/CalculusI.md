@@ -1,7 +1,6 @@
 ---
 title: Calculus I
 author: Onur Onel
-description: "Introduction to Calculus I"
 ---
 
 ## Functions and Roots
