@@ -54,7 +54,7 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
 
 <Layout
   title="Onur Onel | Software Engineer"
-  description="Onur Onel, Software Engineer and Computer Science student at the University of Ottawa. I build backend systems and AI tools. See my projects, skills and notes."
+  description="Onur Onel, Software Engineer. I build and deploy full-stack software, AI agents, and RAG systems, with evaluations and guardrails that keep AI reliable."
   sections={sections}
   sidebar={false}
   narrow
@@ -62,16 +62,17 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <HeroPattern />
   <Prose>
-    <div class="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
+    <div class="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between sm:gap-12">
       <div>
         <h1 class="mt-0!">Onur Onel</h1>
         <p class="lead mt-0 font-medium text-zinc-900 dark:text-white">
-          Software Engineer and Computer Science Student at the University of Ottawa
+          Software Engineer
         </p>
-        <p class="lead mb-0">
-          I build backend systems and AI tools that show how they reached an
-          answer. Two examples: a stock scanner that names the rule each stock
-          failed, and a lead pipeline that sends no email until a person approves it.
+        <p class="mb-0">
+          I'm a Computer Science student at the University of Ottawa who builds
+          and deploys full-stack software, AI agents, and RAG systems. I take
+          ideas from spec to production in small, tested steps, with evaluations
+          and guardrails that keep AI systems reliable.
         </p>
       </div>
       <Image
@@ -85,7 +86,6 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
       />
     </div>
     <div class="not-prose mt-6 mb-16 flex flex-wrap gap-3">
-      <Button href="#projects" arrow="right">See my projects</Button>
       {profiles.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
     </div>
 
