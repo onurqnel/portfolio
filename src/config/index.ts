@@ -38,9 +38,7 @@ export interface Experience {
     type: string;
     dates: string;
     summary: string;
-    tech: Tool[];
     logo: ImageMetadata;
-    link?: string;
 }
 
 export const experience: Experience[] = [
@@ -50,9 +48,7 @@ export const experience: Experience[] = [
         type: 'Full-Time Contract · Remote',
         dates: 'Jan 2026 – Aug 2026',
         summary: 'Designed and built the website and platform for a Dolby Atmos mixing studio as its only developer, from architecture to production.',
-        tech: ['TypeScript', 'Next.js', 'React', 'shadcn/ui', 'Supabase'],
         logo: nova,
-        link: 'https://nova-spatial.com',
     },
     {
         organisation: 'uOttawa Lab2Life',
@@ -60,7 +56,6 @@ export const experience: Experience[] = [
         type: 'Student Club · Volunteer',
         dates: 'Sep 2025 – Dec 2025',
         summary: 'Built the club’s web app, where students can join, read career articles, listen to podcasts, and find events.',
-        tech: ['JavaScript', 'Next.js', 'React', 'Tailwind CSS'],
         logo: lab2life,
     },
 ];

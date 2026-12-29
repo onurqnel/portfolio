@@ -125,7 +125,7 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
     <Heading id="experience">Experience</Heading>
     <div class="not-prose mt-4 space-y-12 border-t border-zinc-900/5 pt-10 dark:border-white/5">
       {
-        experience.map(({ organisation, role, type, dates, summary, tech, logo, link }) => (
+        experience.map(({ organisation, role, type, dates, summary, logo }) => (
           <div>
             <div class="flex items-center gap-4">
               <Image src={logo} alt="" width={96} densities={[1, 2]} class="size-24 flex-none rounded-2xl dark:ring-1 dark:ring-white/15" />
@@ -137,12 +137,6 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
               </div>
             </div>
             <p class="mt-6 text-sm text-pretty text-zinc-600 sm:ml-28 dark:text-zinc-400">{summary}</p>
-            <ToolList names={tech} class="mt-4 sm:ml-28" />
-            {link && (
-              <p class="mt-4 sm:ml-28">
-                <Button href={link} variant="text" arrow="right">{link.replace("https://", "")}</Button>
-              </p>
-            )}
           </div>
         ))
       }
