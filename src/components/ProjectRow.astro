@@ -14,7 +14,7 @@ const details = [
   ["What I Did", project.work],
   ["Result", project.result],
 ].filter(([, text]) => text);
-const address = (project.live ?? project.source)
+const address = (project.live ?? project.source ?? "")
   .replace(/^https:\/\/(github\.com\/)?/, "")
   .split("/tree/")[0];
 ---
@@ -44,7 +44,7 @@ const address = (project.live ?? project.source)
     </ul>
     <p class="not-prose mt-6 flex gap-6">
       {project.live && <Button href={project.live} variant="text" arrow="right" aria-label={`Live site: ${project.name}`}>Live site</Button>}
-      <Button href={project.source} variant="text" arrow="right" aria-label={`Source code: ${project.name}`}>Source code</Button>
+      {project.source && <Button href={project.source} variant="text" arrow="right" aria-label={`Source code: ${project.name}`}>Source code</Button>}
     </p>
   </div>
   {

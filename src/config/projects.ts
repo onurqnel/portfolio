@@ -4,6 +4,7 @@ import leadQualifier from '~/assets/projects/lead-qualifier.png';
 import codingAgent from '~/assets/projects/coding-agent.png';
 import orbitAnalysis from '~/assets/projects/orbit-analysis.png';
 import issueTracker from '~/assets/projects/issue-tracker.png';
+import novaSpatial from '~/assets/projects/nova-spatial.png';
 
 export interface Project {
     name: string;
@@ -14,10 +15,26 @@ export interface Project {
     tech: string[];
     image?: { src: ImageMetadata; alt: string };
     live?: string;
-    source: string;
+    /** Client work has no public code. */
+    source?: string;
 }
 
-// The home page shows `selected`. The projects page shows both lists.
+// Client work is on the home page as experience, so it is only a project on the
+// projects page.
+const client: Project[] = [
+    {
+        name: 'NOVA Spatial',
+        summary: 'Website and client portal for a studio that mixes music in Dolby Atmos.',
+        problem: 'The studio works with artists remotely. It needs their audio files, and they need to hear each mix and say exactly what to change.',
+        work: 'I designed and built the website and the portal as the only developer. Clients upload their tracks, listen to mixes online and leave feedback at exact points in the track.',
+        result: 'It is live and takes a client from the first upload to the finished master files in one place.',
+        tech: ['TypeScript', 'Next.js', 'React', 'shadcn/ui', 'Supabase'],
+        image: { src: novaSpatial, alt: 'NOVA Spatial website showing the steps of a project: secure upload, interactive listening, timestamped revisions and delivery.' },
+        live: 'https://nova-spatial.com',
+    },
+];
+
+// The home page shows `selected`. The projects page shows `projects`.
 export const selected: Project[] = [
     {
         name: 'TradeDSS',
@@ -60,7 +77,7 @@ export const selected: Project[] = [
     },
 ];
 
-export const more: Project[] = [
+const more: Project[] = [
     {
         name: 'SEC Filings Agent (In Progress)',
         summary: 'Will answer questions about US companies from their SEC filings and cite every claim, or say that the filings do not support an answer.',
@@ -84,6 +101,8 @@ export const more: Project[] = [
         source: 'https://github.com/onurqnel/algonquin-college/tree/HEAD/projects/acme-college-rest-api',
     },
 ];
+
+export const projects = [...client, ...selected, ...more];
 
 export const projectId = ({ name }: Project) =>
     name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

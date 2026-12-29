@@ -2,14 +2,12 @@
 import Layout from "~layouts/Layout.astro";
 import Prose from "~components/Prose.astro";
 import ProjectRow from "~components/ProjectRow.astro";
-import { more, projectId, projectTag, selected } from "~config/projects";
-
-const projects = [...selected, ...more];
+import { projectId, projects, projectTag } from "~config/projects";
 ---
 
 <Layout
   title="Projects | Onur Onel"
-  description="Projects by Onur Onel: a stock rule checker, a lead qualification pipeline, a coding agent, and more, each with its result and source code."
+  description="Projects by Onur Onel: a mixing studio portal, a stock rule checker, a lead qualification pipeline, a coding agent, and more, each with its result and source code."
   sections={projects.map((project) => ({
     id: projectId(project),
     title: project.name,
