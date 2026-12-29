@@ -1,7 +1,6 @@
 ---
 title: Calculus II
 author: Onur Onel
-description: "Introduction to Calculus II"
 ---
 
 ## Improper Integrals

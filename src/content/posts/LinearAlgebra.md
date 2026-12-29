@@ -1,7 +1,6 @@
 ---
 title: Linear Algebra
 author: Onur Onel
-description: "Introduction to Linear Algebra"
 ---
 
 ## Matrix Addition
