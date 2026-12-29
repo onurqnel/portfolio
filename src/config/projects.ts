@@ -62,7 +62,7 @@ export const selected: Project[] = [
 
 export const more: Project[] = [
     {
-        name: 'SEC Filings Agent (in progress)',
+        name: 'SEC Filings Agent (In Progress)',
         summary: 'Will answer questions about US companies from their SEC filings and cite every claim, or say that the filings do not support an answer.',
         result: 'The specification, 15 architecture decision records and the evaluation split of 50 tuning and 100 held-out questions are done. The agent itself is still being built.',
         tech: ['Python', 'PostgreSQL', 'MCP'],

@@ -27,7 +27,7 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
 ---
 
 <Layout
-  title="Onur Onel | Software engineer"
+  title="Onur Onel | Software Engineer"
   description="I build backend systems and AI tools that show how they reached an answer. See my projects, experience, notes and contact details."
   sections={sections}
   sidebar={false}
@@ -141,12 +141,19 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
     </div>
 
     <Heading id="skills">Skills</Heading>
-    <div class={`${grid} lg:grid-cols-3`}>
+    <div class="not-prose mt-4 space-y-8 border-t border-zinc-900/5 pt-10 dark:border-white/5">
       {
         skills.map(({ area, items }) => (
           <div>
             <h3 class={name}>{area}</h3>
-            <p class={detail}>{items.join(", ")}</p>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {items.map(({ name, icon, color = "text-zinc-600 dark:text-zinc-300" }) => (
+                <li class="flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-900 shadow-xs ring-1 ring-zinc-900/10 ring-inset dark:bg-white/5 dark:text-white dark:ring-white/10">
+                  <Icon name={icon} class:list={["size-5 flex-none", color]} aria-hidden="true" />
+                  {name}
+                </li>
+              ))}
+            </ul>
           </div>
         ))
       }

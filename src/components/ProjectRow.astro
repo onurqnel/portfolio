@@ -11,7 +11,7 @@ interface Props {
 const { project } = Astro.props;
 const details = [
   ["Problem", project.problem],
-  ["What I did", project.work],
+  ["What I Did", project.work],
   ["Result", project.result],
 ].filter(([, text]) => text);
 const address = (project.live ?? project.source)

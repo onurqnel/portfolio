@@ -252,7 +252,7 @@ $$
    $$
 ---
 
-## Inverse using Gauss Jordan Elimination 
+## Inverse Using Gauss Jordan Elimination 
 
 1. Append the identity **matrix I** to **matrix A**:
    $$
