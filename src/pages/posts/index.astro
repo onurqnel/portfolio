@@ -1,0 +1,21 @@
+---
+import Layout from "~layouts/Layout.astro";
+import HeroPattern from "~components/HeroPattern.astro";
+import NoteCards from "~components/NoteCards.astro";
+import Prose from "~components/Prose.astro";
+import { getNotes } from "~config/navigation";
+
+const topics = new Intl.ListFormat("en").format((await getNotes()).map((note) => note.data.title));
+---
+
+<Layout
+  title="Notes | Onur Onel"
+  description={`Course notes by Onur Onel on ${topics}, with worked examples and formulas.`}
+>
+  <HeroPattern />
+  <Prose>
+    <h1>Notes</h1>
+    <p class="lead">Notes I wrote while studying mathematics for computer science.</p>
+    <div class="mt-16 xl:max-w-none"><NoteCards as="h2" /></div>
+  </Prose>
+</Layout>

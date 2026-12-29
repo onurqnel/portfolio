@@ -1,0 +1,41 @@
+---
+interface Props {
+  /** The long field for wide screens. Without it, only the icon for small ones. */
+  wide?: boolean;
+}
+
+const { wide } = Astro.props;
+const path = "M12.01 12a4.25 4.25 0 1 0-6.02-6 4.25 4.25 0 0 0 6.02 6Zm0 0 3.24 3.25";
+---
+
+{
+  wide ? (
+    <div class="hidden lg:block lg:max-w-md lg:flex-auto">
+      <button
+        type="button"
+        data-search
+        class="flex h-8 w-full items-center gap-2 rounded-full bg-white pr-3 pl-2 text-sm text-zinc-500 ring-1 ring-zinc-900/10 transition hover:ring-zinc-900/20 dark:bg-white/5 dark:text-zinc-400 dark:ring-white/10 dark:ring-inset dark:hover:ring-white/20"
+      >
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="h-5 w-5 stroke-current">
+          <path stroke-linecap="round" stroke-linejoin="round" d={path} />
+        </svg>
+        Find something...
+        <kbd class="ml-auto font-sans text-2xs text-zinc-500 dark:text-zinc-400">
+          <span data-modifier>Ctrl </span>K
+        </kbd>
+      </button>
+    </div>
+  ) : (
+    <button
+      type="button"
+      data-search
+      aria-label="Find something..."
+      class="relative flex size-6 items-center justify-center rounded-md transition hover:bg-zinc-900/5 lg:hidden dark:hover:bg-white/5"
+    >
+      <span class="absolute size-12 pointer-fine:hidden" />
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="h-5 w-5 stroke-zinc-900 dark:stroke-white">
+        <path stroke-linecap="round" stroke-linejoin="round" d={path} />
+      </svg>
+    </button>
+  )
+}

@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@config '../../typography.ts';
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* The type scale, widths and prose styles are the ones of the Protocol template. */
+@theme {
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.25rem;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+
+  --container-lg: 33rem;
+  --container-2xl: 40rem;
+  --container-3xl: 50rem;
+  --container-5xl: 66rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-500);
+    outline-offset: 2px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .prose :is(h2, h3) {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* The bar at the top gets less transparent as the page scrolls under it. */
+.header-fade {
+  --from: rgb(255 255 255 / 0.5);
+}
+
+[data-theme='dark'] .header-fade {
+  --from: rgb(24 24 27 / 0.2);
+}
+
+@supports (animation-timeline: scroll()) {
+  .header-fade {
+    animation: header-fade linear both;
+    animation-timeline: scroll();
+    animation-range: 0 72px;
+  }
+}
+
+@keyframes header-fade {
+  from {
+    background-color: var(--from);
+  }
+}
+
+/* Section headings link to themselves. The icon sits left of the text. */
+.prose .anchor {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (width >= 48rem) {
+  .anchor::before {
+    --gap: calc(2.625rem + 0.5px + 50% - min(50%, var(--container-lg) + 2rem));
+    content: '';
+    position: absolute;
+    margin-top: 0.25rem;
+    margin-left: calc(-1 * var(--gap));
+    opacity: 0;
+    transition: opacity 150ms;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2371717b' stroke-linecap='round'%3E%3Cpath d='m6.5 11.5-.964-.964a3.535 3.535 0 1 1 5-5l.964.964m2 2 .964.964a3.536 3.536 0 0 1-5 5L8.5 13.5m0-5 3 3'/%3E%3C/svg%3E");
+    @apply z-50 size-5 rounded-lg bg-zinc-50 ring-1 ring-zinc-300 ring-inset;
+  }
+
+  /* The dark: variant cannot be used on a pseudo-element. */
+  [data-theme='dark'] .anchor::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239f9fa9' stroke-linecap='round'%3E%3Cpath d='m6.5 11.5-.964-.964a3.535 3.535 0 1 1 5-5l.964.964m2 2 .964.964a3.536 3.536 0 0 1-5 5L8.5 13.5m0-5 3 3'/%3E%3C/svg%3E");
+    @apply bg-zinc-800 ring-zinc-700;
+  }
+
+  .anchor:is(:hover, :focus-visible)::before {
+    opacity: 1;
+  }
+}
+
+@media (width >= 96rem) {
+  .anchor::before {
+    --gap: 2.5rem;
+  }
+}
+
+/* Pages that are one centred text column wide, with everything below the text. */
+.narrow {
+  --container-lg: 25rem;
+  --container-5xl: 50rem;
+}
+
+.narrow .anchor::before {
+  --gap: 1.75rem;
+}
+
+/* A quote in a note is a remark, so it looks like Protocol's note box. */
+.prose blockquote {
+  quotes: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='8' fill='%2300bc7d' stroke='none'/%3E%3Cpath fill='none' d='M6.75 7.75h1.5v3.5'/%3E%3Ccircle cx='8' cy='4' r='.5' fill='none'/%3E%3C/svg%3E");
+  background-position: 1rem 1.25rem;
+  background-size: 1rem;
+  background-repeat: no-repeat;
+  @apply my-6 rounded-2xl border border-emerald-500/20 bg-emerald-50/50 p-4 pl-10.5 text-sm/6 font-normal text-emerald-900 not-italic dark:border-emerald-500/30 dark:bg-emerald-500/5 dark:text-emerald-200;
+}
+
+[data-theme='dark'] .prose blockquote {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='%23a4f4cf' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23a4f4cf' fill-opacity='.2' stroke='none'/%3E%3Cpath fill='none' d='M6.75 7.75h1.5v3.5'/%3E%3Ccircle cx='8' cy='4' r='.5' fill='none'/%3E%3C/svg%3E");
+}
+
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* A picture is never wider than the text column or a small screen. */
+.prose > img {
+  max-width: min(100%, var(--container-2xl));
+  border-radius: 0.5rem;
+}
+
+@media (width >= 64rem) {
+  .prose > img {
+    max-width: min(100%, var(--container-3xl));
+  }
+}
+
+/* Formulas and pictures are centred in the text column. KaTeX would undo that. */
+.prose > :is(.katex-display, img) {
+  margin-inline: auto;
+}
+
+/* Wide formulas and tables scroll inside the page instead of widening it. */
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
+
+.prose table .katex {
+  white-space: nowrap;
+}
+
+.prose :is(th, td)[align='center'] {
+  text-align: center;
+}
+
+@media (width < 40rem) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 150ms;
+  }
+}

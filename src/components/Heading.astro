@@ -1,0 +1,23 @@
+---
+import Tag from "./Tag.astro";
+
+interface Props {
+  id: string;
+  /** The line above the title, such as LIVE · tradedss.com. */
+  tag?: string;
+  label?: string;
+}
+
+const { id, tag, label } = Astro.props;
+---
+
+{
+  tag && (
+    <div class="flex items-center gap-x-3">
+      <Tag color={tag === "LIVE" ? "emerald" : "zinc"}>{tag}</Tag>
+      <span class="h-0.5 w-0.5 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+      <span class="min-w-0 truncate font-mono text-xs text-zinc-500 dark:text-zinc-400">{label}</span>
+    </div>
+  )
+}
+<h2 id={id} class:list={tag && "mt-2 scroll-mt-32"}><a class="anchor" href={`#${id}`}><slot /></a></h2>

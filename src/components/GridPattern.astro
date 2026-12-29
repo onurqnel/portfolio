@@ -1,0 +1,30 @@
+---
+interface Props {
+  /** Has to be unique on the page. */
+  id: string;
+  x: string | number;
+  y: string | number;
+  squares: number[][];
+  class?: string;
+}
+
+const { id, x, y, squares, class: className } = Astro.props;
+const width = 72;
+const height = 56;
+---
+
+<svg aria-hidden="true" class={className}>
+  <defs>
+    <pattern id={id} width={width} height={height} patternUnits="userSpaceOnUse" x={x} y={y}>
+      <path d={`M.5 ${height}V.5H${width}`} fill="none"></path>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" stroke-width="0" fill={`url(#${id})`}></rect>
+  <svg x={x} y={y} class="overflow-visible">
+    {
+      squares.map(([column, row]) => (
+        <rect stroke-width="0" width={width + 1} height={height + 1} x={column * width} y={row * height} />
+      ))
+    }
+  </svg>
+</svg>

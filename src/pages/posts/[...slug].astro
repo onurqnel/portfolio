@@ -1,0 +1,37 @@
+---
+import "katex/dist/katex.min.css";
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import Layout from "~layouts/Layout.astro";
+import Prose from "~components/Prose.astro";
+
+export const getStaticPaths = (async () => {
+  const postEntries = await getCollection("posts");
+
+  return postEntries.map((entry) => ({
+    params: {
+      slug: entry.slug,
+    },
+    props: { entry },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content, headings } = await entry.render();
+const sections = headings
+  .filter(({ depth }) => depth === 2)
+  .map(({ slug, text }) => ({ id: slug, title: text.trim() }));
+---
+
+<Layout
+  title={`${entry.data.title} notes | Onur Onel`}
+  description={`${entry.data.description}. Course notes by Onur Onel covering ${sections.slice(0, 3).map(({ title }) => title.toLowerCase()).join(", ")} and more.`}
+  sections={sections}
+  narrow
+>
+  <Prose>
+    <h1>{entry.data.title}</h1>
+    <p class="lead">{entry.data.description}</p>
+    <Content />
+  </Prose>
+</Layout>

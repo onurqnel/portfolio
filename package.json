@@ -1,0 +1,31 @@
+{
+  "name": "astroberry",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build && pagefind --site dist --exclude-selectors \".katex-html, .katex-display, annotation\"",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vercel/speed-insights": "^1.1.0",
+    "astro": "^5.7.11",
+    "astro-icon": "^1.0.3",
+    "katex": "^0.16.47",
+    "pagefind": "^1.6.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "sharp": "^0.33.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.3.3",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@iconify-json/mdi": "^1.1.64",
+    "@tailwindcss/typography": "^0.5.10"
+  }
+}

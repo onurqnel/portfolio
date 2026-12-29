@@ -1,0 +1,144 @@
+---
+import Button from "./Button.astro";
+import Tag from "./Tag.astro";
+import { getNavigation, type Section } from "~config/navigation";
+
+interface Props {
+  /** The sections of the open page. They are listed below its link. */
+  sections: Section[];
+  sidebar: boolean;
+}
+
+const { sections, sidebar } = Astro.props;
+const groups = await getNavigation();
+const path = Astro.url.pathname;
+// The bar at the top has the same links on wide screens, so there the first group
+// is only shown when it holds the open page and its sections.
+const showFirst = groups[0].links.some(({ href }) => href === path);
+const link = "flex justify-between gap-2 py-1 pr-3 text-sm transition";
+const idle = "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white";
+---
+
+{/* A drawer on small screens. On wide screens it is the sidebar, or not shown. */}
+<nav
+  id="navigation"
+  popover
+  aria-label="Main"
+  class:list={[
+    "fixed top-14 right-auto bottom-0 left-0 h-auto max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-white px-4 pt-6 pb-4 shadow-lg ring-1 shadow-zinc-900/10 ring-zinc-900/7.5 backdrop:top-14 backdrop:bg-zinc-400/20 backdrop:backdrop-blur-xs motion-safe:max-lg:-translate-x-full motion-safe:max-lg:transition-[translate,display,overlay] motion-safe:max-lg:transition-discrete motion-safe:max-lg:duration-500 motion-safe:max-lg:ease-in-out motion-safe:max-lg:open:translate-x-0 motion-safe:max-lg:starting:open:-translate-x-full min-[416px]:max-w-sm sm:px-6 sm:pb-10 dark:bg-zinc-900 dark:ring-zinc-800 dark:backdrop:bg-black/40",
+    sidebar
+      ? "lg:static lg:mt-10 lg:block lg:w-auto lg:max-w-none lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0 dark:lg:bg-transparent"
+      : "lg:hidden",
+  ]}
+>
+  <ul>
+    {
+      groups.map(({ title, links }, groupIndex) => {
+        const active = links.findIndex(({ href }) => href === path);
+        return (
+          <li class:list={["relative", groupIndex > 0 && "mt-6", !showFirst && (groupIndex === 0 ? "lg:hidden" : "lg:mt-0")]}>
+            <h2 class="text-xs font-semibold text-zinc-900 dark:text-white">{title}</h2>
+            <div class="relative mt-3 pl-2">
+              {active >= 0 && (
+                <div
+                  id="visible-sections"
+                  data-page={active}
+                  class="absolute inset-x-0 rounded-lg bg-zinc-800/2.5 transition-[top,height] duration-200 motion-reduce:transition-none dark:bg-white/2.5"
+                  style={`top:${active * 2}rem;height:2rem`}
+                />
+              )}
+              <div class="absolute inset-y-0 left-2 w-px bg-zinc-900/10 dark:bg-white/5" />
+              {active >= 0 && (
+                <div class="absolute left-2 h-6 w-px bg-emerald-500" style={`top:${active * 2 + 0.25}rem`} />
+              )}
+              <ul class="border-l border-transparent">
+                {links.map(({ title, href }, i) => (
+                  <li class="relative">
+                    <a
+                      href={href}
+                      aria-current={i === active ? "page" : undefined}
+                      class:list={[link, "pl-4", i === active ? "text-zinc-900 dark:text-white" : idle]}
+                    >
+                      <span class="truncate">{title}</span>
+                    </a>
+                    {i === active && sections.length > 0 && (
+                      <ul>
+                        {sections.map(({ id, title, tag }) => (
+                          <li>
+                            <a href={`#${id}`} data-section={id} class:list={[link, "scroll-my-14 pl-7", idle]}>
+                              <span class="truncate">{title}</span>
+                              {tag && <Tag small color="zinc">{tag}</Tag>}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        );
+      })
+    }
+    <li class="sticky bottom-0 z-10 mt-6 min-[416px]:hidden">
+      <Button href="/#contact" class="w-full">Contact</Button>
+    </li>
+  </ul>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>("#navigation")!;
+
+  // A section link stays on the page, so the drawer has to be closed by hand.
+  nav.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a") && nav.matches(":popover-open")) {
+      nav.hidePopover();
+    }
+  });
+
+  // The grey box covers the page and the sections that are on the screen now.
+  const box = document.querySelector<HTMLElement>("#visible-sections");
+  const links = [...nav.querySelectorAll<HTMLElement>("[data-section]")];
+  const headings = links.map((link) => document.getElementById(link.dataset.section!)!);
+
+  if (box && links.length > 0) {
+    let last = "";
+    const update = () => {
+      // Measured from where a heading stops after a click on its link.
+      const tops = headings.map(
+        (heading) =>
+          heading.getBoundingClientRect().top - parseFloat(getComputedStyle(heading).scrollMarginTop)
+      );
+      const visible = tops.flatMap((top, i) => {
+        // Scrolling stops on whole pixels, so allow for one.
+        const end = tops[i + 1] ?? Infinity;
+        return top < innerHeight && end > 1 ? [i + 1] : [];
+      });
+      // Line 0 is the page itself, for the part above the first section.
+      if (tops[0] > 1) visible.unshift(0);
+
+      const first = visible[0] ?? 0;
+      const count = Math.max(visible.length, 1);
+      if (`${first} ${count}` === last) return;
+      last = `${first} ${count}`;
+      box.style.top = `${(Number(box.dataset.page) + first) * 2}rem`;
+      box.style.height = `${count * 2}rem`;
+      links.forEach((link, i) => {
+        if (i + 1 === first) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      show();
+    };
+    // Keeps the box in view when the list is longer than the screen.
+    const show = () => {
+      const [first, count] = last.split(" ").map(Number);
+      links[first + count - 2]?.scrollIntoView({ block: "nearest" });
+      links[first - 1]?.scrollIntoView({ block: "nearest" });
+    };
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    nav.addEventListener("toggle", show);
+    update();
+  }
+</script>

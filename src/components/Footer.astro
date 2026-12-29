@@ -1,0 +1,51 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "./Button.astro";
+import { config } from "~config";
+import { getNavigation } from "~config/navigation";
+
+const pages = (await getNavigation()).flatMap(({ links }) => links);
+const index = pages.findIndex(({ href }) => href === Astro.url.pathname);
+const previous = pages[index - 1];
+const next = index >= 0 ? pages[index + 1] : undefined;
+const title =
+  "text-base font-semibold text-zinc-900 transition hover:text-zinc-600 dark:text-white dark:hover:text-zinc-300";
+---
+
+<footer class="mx-auto w-full max-w-2xl space-y-10 pb-16 lg:max-w-5xl">
+  {
+    (previous || next) && (
+      <nav class="flex" aria-label="Previous and next page">
+        {previous && (
+          <div class="flex flex-col items-start gap-3">
+            <Button href={previous.href} variant="secondary" arrow="left" aria-label={`Previous: ${previous.title}`}>Previous</Button>
+            <a href={previous.href} tabindex="-1" aria-hidden="true" class={title}>{previous.title}</a>
+          </div>
+        )}
+        {next && (
+          <div class="ml-auto flex flex-col items-end gap-3">
+            <Button href={next.href} variant="secondary" arrow="right" aria-label={`Next: ${next.title}`}>Next</Button>
+            <a href={next.href} tabindex="-1" aria-hidden="true" class={title}>{next.title}</a>
+          </div>
+        )}
+      </nav>
+    )
+  }
+  <div class="flex flex-col items-center justify-between gap-5 border-t border-zinc-900/5 pt-8 sm:flex-row dark:border-white/5">
+    <p class="text-xs text-zinc-600 dark:text-zinc-400">
+      &copy; {new Date().getFullYear()} Onur Onel. Built with Astro.
+    </p>
+    <ul class="flex gap-4">
+      {
+        config.social.map(({ name, icon, url }) => (
+          <li>
+            <a href={url} aria-label={name} class="relative block text-zinc-700 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">
+              <span class="absolute -inset-2.5 pointer-fine:hidden" />
+              {icon && <Icon name={icon} class="h-5 w-5" />}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

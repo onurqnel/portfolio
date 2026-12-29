@@ -1,0 +1,101 @@
+---
+import "~/styles/global.css";
+import Footer from "~components/Footer.astro";
+import Header from "~components/Header.astro";
+import Logo from "~components/Logo.astro";
+import Navigation from "~components/Navigation.astro";
+import SearchDialog from "~components/SearchDialog.astro";
+import type { Section } from "~config/navigation";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** The sections of this page, for the side menu. */
+  sections?: Section[];
+  /** Without it the menu is only the drawer on small screens. */
+  sidebar?: boolean;
+  /** Centres the page and makes it one text column wide. */
+  narrow?: boolean;
+}
+
+const { title, description, noindex, sections = [], sidebar = true, narrow } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/og.png", Astro.site);
+---
+
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Onur Onel" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Onur Onel, software engineer, onuronel.dev" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Runs before the first paint, so the wrong theme never shows. -->
+    <script is:inline>
+      {
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const applyTheme = () => {
+          let saved;
+          try {
+            saved = localStorage.getItem("theme-preference");
+          } catch {}
+          document.documentElement.dataset.theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : system.matches
+                ? "dark"
+                : "light";
+          dispatchEvent(new Event("themechange"));
+        };
+        applyTheme();
+        system.addEventListener("change", applyTheme);
+        // The back button can restore a page that was left in the other theme.
+        addEventListener("pageshow", (event) => event.persisted && applyTheme());
+      }
+    </script>
+  </head>
+  <body class="flex min-h-full bg-white antialiased dark:bg-zinc-900">
+    <a
+      href="#main"
+      class="sr-only rounded-full bg-zinc-900 px-3 py-1 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-60 dark:bg-emerald-500"
+      >Skip to content</a
+    >
+    <div class="w-full">
+      <div class:list={["h-full", sidebar && "lg:ml-72 xl:ml-80", narrow && "narrow"]}>
+        <header class:list={["contents", sidebar && "lg:pointer-events-none lg:fixed lg:inset-0 lg:z-40 lg:flex"]}>
+          <div
+            class:list={[
+              "contents",
+              sidebar &&
+                "lg:pointer-events-auto lg:block lg:w-72 lg:overflow-y-auto lg:border-r lg:border-zinc-900/10 lg:px-6 lg:pt-4 lg:pb-8 xl:w-80 lg:dark:border-white/10",
+            ]}
+          >
+            {sidebar && <div class="hidden lg:flex"><Logo /></div>}
+            <Header sidebar={sidebar} />
+            <Navigation sections={sections} sidebar={sidebar} />
+          </div>
+        </header>
+        <div class="relative flex h-full flex-col px-4 pt-14 sm:px-6 lg:px-8">
+          <main id="main" tabindex="-1" data-pagefind-body={!noindex || undefined} class="flex-auto"><slot /></main>
+          <Footer />
+        </div>
+      </div>
+    </div>
+    <SearchDialog />
+  </body>
+</html>

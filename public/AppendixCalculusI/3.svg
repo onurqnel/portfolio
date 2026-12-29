@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 300" width="470" height="300" font-family="Helvetica, Arial, sans-serif">
+<rect width="470" height="300" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="240.0" x2="436.0" y2="240.0" stroke="#9ca3af" stroke-width="1"/>
+<line x1="110.0" y1="240.0" x2="110.0" y2="38.0" stroke="#9ca3af" stroke-width="1"/>
+<text x="446.0" y="245.0" fill="#1f2937" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x</text>
+<text x="110.0" y="30.0" fill="#1f2937" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">y</text>
+<path d="M78.3,96.7 L82.7,143.2 L87.2,178.0 L91.6,203.2 L96.0,220.6 L100.4,231.7 L104.8,237.8 L109.2,240.0 L113.6,239.1 L118.1,235.9 L122.5,231.1 L126.9,225.2 L131.3,218.5 L135.7,211.4 L140.1,204.2 L144.6,197.1 L149.0,190.2 L153.4,183.7 L157.8,177.7 L162.2,172.2 L166.6,167.3 L171.1,162.9 L175.5,159.1 L179.9,156.0 L184.3,153.4 L188.7,151.3 L193.1,149.8 L197.6,148.7 L202.0,148.1 L206.4,148.0 L210.8,148.2 L215.2,148.8 L219.6,149.7 L224.0,150.8 L228.5,152.2 L232.9,153.9 L237.3,155.7 L241.7,157.7 L246.1,159.8 L250.5,162.0 L255.0,164.3 L259.4,166.7 L263.8,169.1 L268.2,171.6 L272.6,174.1 L277.0,176.6 L281.5,179.1 L285.9,181.5 L290.3,183.9 L294.7,186.3 L299.1,188.7 L303.5,191.0 L308.0,193.2 L312.4,195.4 L316.8,197.5 L321.2,199.6 L325.6,201.6 L330.0,203.5 L334.4,205.4 L338.9,207.2 L343.3,208.9 L347.7,210.5 L352.1,212.1 L356.5,213.6 L360.9,215.1 L365.4,216.5 L369.8,217.8 L374.2,219.0 L378.6,220.2 L383.0,221.4 L387.4,222.5 L391.9,223.5 L396.3,224.5 L400.7,225.4 L405.1,226.3 L409.5,227.1 L413.9,227.9 L418.4,228.6 L422.8,229.3 L427.2,230.0 L431.6,230.6" fill="none" fill-opacity="1" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="138.1" y1="240.0" x2="138.1" y2="207.5" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="138.1" cy="207.5" r="4" fill="#7c3aed"/>
+<text x="142.1" y="261.0" fill="#7c3aed" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2 − √2</text>
+<line x1="206.0" y1="240.0" x2="206.0" y2="148.0" stroke="#16a34a" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="206.0" cy="148.0" r="4" fill="#16a34a"/>
+<text x="206.0" y="261.0" fill="#16a34a" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text>
+<line x1="273.9" y1="240.0" x2="273.9" y2="174.8" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="273.9" cy="174.8" r="4" fill="#7c3aed"/>
+<text x="273.9" y="261.0" fill="#7c3aed" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2 + √2</text>
+<circle cx="110.0" cy="240.0" r="4" fill="#16a34a"/>
+<text x="100.0" y="261.0" fill="#16a34a" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="206.0" y="136.0" fill="#16a34a" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">max (2, 4/e²)</text>
+<text x="62.0" y="226.0" fill="#16a34a" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">min</text>
+<text x="285.9" y="168.8" fill="#7c3aed" font-size="16" text-anchor="start" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">inflection</text>
+</svg>

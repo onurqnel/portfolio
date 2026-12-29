@@ -1,0 +1,174 @@
+<dialog
+  id="search"
+  aria-label="Search"
+  class="mx-auto mt-4 w-[calc(100%-2rem)] max-w-none overflow-hidden rounded-lg bg-zinc-50 shadow-xl ring-1 ring-zinc-900/7.5 backdrop:bg-zinc-400/25 backdrop:backdrop-blur-xs motion-safe:transition motion-safe:duration-300 motion-safe:starting:open:scale-95 motion-safe:starting:open:opacity-0 sm:mt-20 sm:max-w-xl md:mt-32 lg:mt-[15vh] dark:bg-zinc-900 dark:ring-zinc-800 dark:backdrop:bg-black/40"
+>
+  <div>
+    <div class="relative flex h-12">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class="pointer-events-none absolute top-0 left-3 h-full w-5 stroke-zinc-500">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12.01 12a4.25 4.25 0 1 0-6.02-6 4.25 4.25 0 0 0 6.02 6Zm0 0 3.24 3.25"></path>
+      </svg>
+      <input
+        type="text"
+        role="combobox"
+        aria-label="Search projects and notes"
+        aria-expanded="false"
+        aria-controls="search-results"
+        aria-autocomplete="list"
+        placeholder="Find something..."
+        autocomplete="off"
+        spellcheck="false"
+        class="flex-auto appearance-none bg-transparent pr-4 pl-10 text-zinc-900 outline-hidden placeholder:text-zinc-500 sm:text-sm dark:text-white"
+      />
+    </div>
+    <div class="max-h-[60vh] overflow-y-auto border-t border-zinc-200 bg-white has-[ul:empty]:has-[p:empty]:hidden dark:border-zinc-100/5 dark:bg-white/2.5">
+      <ul id="search-results" role="listbox" aria-label="Results"></ul>
+      <p role="status" class="p-6 text-center text-xs text-zinc-700 empty:hidden dark:text-zinc-400"></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#search")!;
+  const input = dialog.querySelector("input")!;
+  const list = dialog.querySelector("ul")!;
+  const status = dialog.querySelector("p")!;
+  let selected = 0;
+
+  interface Section {
+    title: string;
+    url: string;
+    excerpt: string;
+    locations: number[];
+  }
+
+  // The build writes this file after Astro is done, so the bundler must not look for it.
+  const path = "/pagefind/pagefind.js";
+  let pagefind: Promise<any> | undefined;
+  const load = () => (pagefind ??= import(/* @vite-ignore */ path));
+
+  const open = () => {
+    load().catch(() => {});
+    input.value = "";
+    search();
+    dialog.showModal();
+  };
+
+  const markClass = "bg-transparent text-emerald-700 underline dark:text-emerald-400";
+
+  // Puts the text in the element, with the words that were searched for marked.
+  const fill = (element: Element, text: string, words: string[]) => {
+    const pattern = words.map((word) => word.replace(/[^\p{L}\p{N}]/gu, "\\$&")).join("|");
+    text.split(new RegExp(`(${pattern})`, "giu")).forEach((part, i) => {
+      if (i % 2 === 0) return element.append(part);
+      const mark = document.createElement("mark");
+      mark.className = markClass;
+      mark.textContent = part;
+      element.append(mark);
+    });
+  };
+
+  const select = (index: number) => {
+    const options = [...list.children];
+    selected = options.length && (index + options.length) % options.length;
+    options.forEach((option, i) => option.setAttribute("aria-selected", String(i === selected)));
+    if (options.length) {
+      input.setAttribute("aria-activedescendant", options[selected].id);
+      options[selected].scrollIntoView({ block: "nearest" });
+    } else input.removeAttribute("aria-activedescendant");
+  };
+
+  const search = async () => {
+    const query = input.value.trim();
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    let found: (Section & { page: string })[] = [];
+    let message = "";
+    if (words.length) {
+      try {
+        const result = await (await load()).debouncedSearch(query, {}, 150);
+        // Nothing comes back when a newer search has started.
+        if (!result) return;
+        const pages = await Promise.all(result.results.slice(0, 5).map((page: any) => page.data()));
+        // Best sections first: all words in the title, then how often they appear.
+        const inTitle = ({ title }: Section) =>
+          Number(words.every((word) => title.toLowerCase().includes(word)));
+        found = pages
+          .flatMap(({ meta, sub_results }) =>
+            (sub_results as Section[])
+              .sort((a, b) => inTitle(b) - inTitle(a) || b.locations.length - a.locations.length)
+              .slice(0, 4)
+              .map((section) => ({ ...section, page: meta.title as string }))
+          )
+          .sort((a, b) => inTitle(b) - inTitle(a))
+          .slice(0, 8);
+        if (!found.length) message = `Nothing found for ‘${query}’. Please try again.`;
+      } catch {
+        pagefind = undefined;
+        message = import.meta.env.DEV
+          ? "Search needs the built site. Run npm run build, then npm run preview."
+          : "Search could not be loaded. Close it and try again.";
+      }
+      if (query !== input.value.trim()) return;
+    }
+    status.textContent = message;
+    list.replaceChildren(
+      ...found.map(({ title, page, url, excerpt }, i) => {
+        const option = document.createElement("li");
+        option.id = `search-result-${i}`;
+        option.role = "option";
+        option.className =
+          "group border-zinc-100 not-first:border-t aria-selected:bg-zinc-50 dark:border-zinc-800 dark:aria-selected:bg-zinc-800/50";
+        const link = document.createElement("a");
+        link.href = url;
+        link.tabIndex = -1;
+        link.className = "block px-4 py-3";
+        const name = document.createElement("span");
+        name.className =
+          "block text-sm font-medium text-zinc-900 group-aria-selected:text-emerald-700 dark:text-white dark:group-aria-selected:text-emerald-400";
+        fill(name, title, words);
+        const where = document.createElement("span");
+        where.className = "block truncate text-2xs text-zinc-500 dark:text-zinc-400";
+        fill(where, page, words);
+        const text = document.createElement("span");
+        text.className = "mt-1 line-clamp-2 text-xs text-zinc-600 dark:text-zinc-400";
+        // Pagefind escapes the text of the page before it adds <mark>.
+        text.innerHTML = excerpt;
+        text.querySelectorAll("mark").forEach((mark) => (mark.className = markClass));
+        link.append(name, where, text);
+        option.append(link);
+        option.addEventListener("pointermove", () => i !== selected && select(i));
+        return option;
+      })
+    );
+    input.setAttribute("aria-expanded", String(found.length > 0));
+    select(0);
+  };
+
+  input.addEventListener("input", search);
+  input.addEventListener("keydown", (event) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (step) {
+      event.preventDefault();
+      select(selected + step);
+    } else if (event.key === "Enter" && !event.isComposing) {
+      list.children[selected]?.querySelector("a")?.click();
+    }
+  });
+  dialog.addEventListener("click", (event) => {
+    // A click on the dialog itself is a click outside of the box in it.
+    if (event.target === dialog || (event.target as Element).closest("a")) dialog.close();
+  });
+
+  for (const button of document.querySelectorAll("[data-search]")) {
+    button.addEventListener("click", open);
+  }
+  addEventListener("keydown", (event) => {
+    if (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      if (!dialog.open) open();
+    }
+  });
+  if (/Mac|iPhone|iPad/.test(navigator.userAgent)) {
+    document.querySelector("[data-modifier]")!.textContent = "⌘";
+  }
+</script>

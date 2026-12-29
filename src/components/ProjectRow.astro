@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import Button from "./Button.astro";
+import Heading from "./Heading.astro";
+import { projectId, projectTag, type Project } from "~config/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const details = [
+  ["Problem", project.problem],
+  ["What I did", project.work],
+  ["Result", project.result],
+].filter(([, text]) => text);
+const address = (project.live ?? project.source)
+  .replace(/^https:\/\/(github\.com\/)?/, "")
+  .split("/tree/")[0];
+---
+
+<Heading id={projectId(project)} tag={projectTag(project)} label={address}>{project.name}</Heading>
+<div class="grid grid-cols-1 items-start gap-x-16 gap-y-10 xl:max-w-none xl:grid-cols-2">
+  <div class="*:first:mt-0 *:last:mb-0">
+    <p>{project.summary}</p>
+    <dl class="my-6 divide-y divide-zinc-900/5 dark:divide-white/5">
+      {
+        details.map(([term, text]) => (
+          <div class="py-4 first:pt-0 last:pb-0">
+            <dt class="m-0 font-semibold text-zinc-900 dark:text-white">{term}</dt>
+            <dd class="m-0 mt-1 p-0">{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <ul class="not-prose flex flex-wrap gap-2" aria-label="Built with">
+      {
+        project.tech.map((name) => (
+          <li class="rounded-lg bg-zinc-100 px-1.5 font-mono text-2xs/6 text-zinc-900 ring-1 ring-zinc-300 ring-inset dark:bg-zinc-700/15 dark:text-white dark:ring-white/10">
+            {name}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="not-prose mt-6 flex gap-6">
+      {project.live && <Button href={project.live} variant="text" arrow="right" aria-label={`Live site: ${project.name}`}>Live site</Button>}
+      <Button href={project.source} variant="text" arrow="right" aria-label={`Source code: ${project.name}`}>Source code</Button>
+    </p>
+  </div>
+  {
+    project.image && (
+      <div class="not-prose xl:sticky xl:top-24">
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          widths={[400, 800, 1200]}
+          sizes="(min-width: 1280px) 490px, (min-width: 1024px) 60vw, 92vw"
+          class="w-full rounded-2xl bg-zinc-900 text-sm text-zinc-400 shadow-md ring-1 ring-zinc-900/10 dark:ring-white/10"
+        />
+      </div>
+    )
+  }
+</div>
