@@ -26,7 +26,6 @@
     "zod": "^3.22.4"
   },
   "devDependencies": {
-    "@iconify-json/logos": "^1.2.21",
     "@iconify-json/mdi": "^1.1.64",
     "@tailwindcss/typography": "^0.5.10"
   }

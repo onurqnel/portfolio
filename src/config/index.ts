@@ -1,7 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import { z } from 'zod';
-import algonquinCollege from '~/assets/education/algonquin-college.png';
-import uottawa from '~/assets/education/uottawa.png';
 import lab2lifeSite from '~/assets/experience/lab2life-site.png';
 import lab2life from '~/assets/experience/lab2life.png';
 import novaSite from '~/assets/experience/nova-site.png';
@@ -63,74 +61,4 @@ export const experience: Experience[] = [
         logo: lab2life,
         image: { src: lab2lifeSite, alt: 'uOttawa Lab2Life website on a desktop screen, with its latest articles and its event calendar in front.' },
     },
-];
-
-export interface Education {
-    school: string;
-    award: string;
-    dates: string;
-    logo: ImageMetadata;
-}
-
-export const education: Education[] = [
-    {
-        school: 'University of Ottawa',
-        award: 'BSc in Computer Science',
-        dates: 'In progress',
-        logo: uottawa,
-    },
-    {
-        school: 'Algonquin College',
-        award: 'Diploma in Computer Programming',
-        dates: '2022 – 2024',
-        logo: algonquinCollege,
-    },
-];
-
-// The icons in `logos:` have their own colours, and the others take the text
-// colour. Ideas without a logo, such as RAG, use a plain `mdi:` icon. `color` is
-// for a logo that is too dark to see in dark mode.
-export const tools = {
-    'AI Agents': { icon: 'mdi:robot-outline' },
-    'Tool Calling': { icon: 'mdi:wrench-outline' },
-    RAG: { icon: 'mdi:text-search' },
-    MCP: { icon: 'mcp' },
-    'LLM Evaluation': { icon: 'mdi:clipboard-check-outline' },
-    LangGraph: { icon: 'langgraph' },
-    LangChain: { icon: 'logos:langchain-icon', color: 'dark:fill-white' },
-    LangSmith: { icon: 'langsmith' },
-    n8n: { icon: 'logos:n8n-icon' },
-    FastAPI: { icon: 'logos:fastapi-icon' },
-    'Node.js': { icon: 'logos:nodejs-icon' },
-    'REST APIs': { icon: 'mdi:api' },
-    PostgreSQL: { icon: 'logos:postgresql' },
-    'Vector Databases': { icon: 'mdi:database-search-outline' },
-    Pandas: { icon: 'pandas', color: 'text-[#130754] dark:text-white' },
-    Python: { icon: 'logos:python' },
-    TypeScript: { icon: 'logos:typescript-icon' },
-    JavaScript: { icon: 'logos:javascript' },
-    Java: { icon: 'logos:java' },
-    SQL: { icon: 'mdi:database-outline' },
-    Bash: { icon: 'logos:bash-icon' },
-    React: { icon: 'logos:react' },
-    'Next.js': { icon: 'logos:nextjs-icon', color: 'dark:invert' },
-    'Tailwind CSS': { icon: 'logos:tailwindcss-icon' },
-    'shadcn/ui': { icon: 'shadcn' },
-    Docker: { icon: 'logos:docker-icon' },
-    Kubernetes: { icon: 'logos:kubernetes' },
-    'GitHub Actions': { icon: 'logos:github-actions' },
-    Linux: { icon: 'logos:linux-tux' },
-    pytest: { icon: 'pytest' },
-    Playwright: { icon: 'logos:playwright' },
-    Supabase: { icon: 'logos:supabase-icon' },
-} satisfies Record<string, { icon: string; color?: string }>;
-
-export type Tool = keyof typeof tools;
-
-export const skills: { area: string; items: Tool[] }[] = [
-    { area: 'AI', items: ['AI Agents', 'Tool Calling', 'RAG', 'MCP', 'LLM Evaluation', 'LangGraph', 'LangChain', 'LangSmith', 'n8n'] },
-    { area: 'Backend and Data', items: ['FastAPI', 'Node.js', 'REST APIs', 'PostgreSQL', 'Supabase', 'Vector Databases', 'Pandas'] },
-    { area: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'Bash'] },
-    { area: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'shadcn/ui'] },
-    { area: 'Testing and Delivery', items: ['Docker', 'Kubernetes', 'GitHub Actions', 'Linux', 'pytest', 'Playwright'] },
 ];
