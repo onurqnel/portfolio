@@ -50,7 +50,7 @@ export const experience: Experience[] = [
         role: 'Software Engineer',
         type: 'Full-Time Contract · Remote',
         dates: 'Jan 2026 – Aug 2026',
-        summary: 'Designed and built the website and platform for a Dolby Atmos mixing studio as its only developer, from architecture to production.',
+        summary: 'Designed and built the website and client portal for a Dolby Atmos mixing studio as its only developer. Clients upload their tracks, listen to mixes online, and leave timestamped feedback.',
         logo: nova,
         image: { src: novaSite, alt: 'NOVA Spatial website on a dark background, with a section about Spatial Tone Lock next to a photo of the mixing studio.' },
     },
