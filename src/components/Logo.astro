@@ -1,4 +1,9 @@
+---
+import { Image } from "astro:assets";
+import logo from "~/assets/logo.png";
+---
+
 <a href="/" class="flex h-6 items-center gap-1.5 text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
-  <img src="/favicon.png" alt="" width="438" height="569" class="-my-0.5 h-7 w-auto" />
+  <Image src={logo} alt="" height={28} densities={[1, 2, 3]} loading="eager" class="-my-0.5 h-7 w-auto" />
   Onur Onel
 </a>

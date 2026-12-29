@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import { rehypeHeadingIds } from "@astrojs/markdown-remark";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 import remarkMath from "remark-math";
@@ -40,7 +41,7 @@ function rehypeSectionLinks() {
 // Astro configuration
 export default defineConfig({
   site: "https://www.onuronel.dev",
-  integrations: [icon()],
+  integrations: [icon(), sitemap()],
   vite: { plugins: [tailwindcss()] },
   markdown: {
     remarkPlugins: [remarkMath, remarkDisplayMath],
