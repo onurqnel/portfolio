@@ -81,16 +81,16 @@ const image = new URL("/og.png", Astro.site);
       >Skip to content</a
     >
     <div class="w-full">
-      <div class:list={["h-full", sidebar && "lg:ml-72 xl:ml-80", narrow && "narrow"]}>
+      <div class:list={["h-full", sidebar && "lg:ml-64", narrow && "narrow"]}>
         <header class:list={["contents", sidebar && "lg:pointer-events-none lg:fixed lg:inset-0 lg:z-40 lg:flex"]}>
           <div
             class:list={[
               "contents",
               sidebar &&
-                "lg:pointer-events-auto lg:block lg:w-72 lg:overflow-y-auto lg:border-r lg:border-zinc-900/10 lg:px-6 lg:pt-4 lg:pb-8 xl:w-80 lg:dark:border-white/10",
+                "lg:pointer-events-auto lg:block lg:w-64 lg:overflow-y-auto lg:border-r lg:border-zinc-900/10 lg:bg-zinc-50 lg:px-2 lg:pt-4 lg:pb-8 lg:dark:border-white/10 lg:dark:bg-zinc-900",
             ]}
           >
-            {sidebar && <div class="hidden lg:flex"><Logo /></div>}
+            {sidebar && <div class="hidden px-2 lg:flex"><Logo /></div>}
             <Header sidebar={sidebar} />
             <Navigation sections={sections} sidebar={sidebar} />
           </div>

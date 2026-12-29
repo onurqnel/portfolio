@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import Button from "./Button.astro";
 import Tag from "./Tag.astro";
 import { getNavigation, type Section } from "~config/navigation";
@@ -12,76 +13,83 @@ interface Props {
 const { sections, sidebar } = Astro.props;
 const groups = await getNavigation();
 const path = Astro.url.pathname;
-// The bar at the top has the same links on wide screens, so there the first group
-// is only shown when it holds the open page and its sections.
-const showFirst = groups[0].links.some(({ href }) => href === path);
-const link = "flex justify-between gap-2 py-1 pr-3 text-sm transition";
-const idle = "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white";
+const row =
+  "relative flex w-full items-center rounded-md py-0.5 pr-2 text-left text-xs text-zinc-600 hover:bg-zinc-900/5 hover:text-zinc-900 active:bg-zinc-900/5 pointer-coarse:py-1.5 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-zinc-100 dark:active:bg-white/5";
+const guide = "border-l border-zinc-900/10 dark:border-white/10";
+const chevron = "size-4 flex-none text-zinc-400 transition-transform duration-150 motion-reduce:transition-none dark:text-zinc-500";
 ---
 
-{/* A drawer on small screens. On wide screens it is the sidebar, or not shown. */}
+{/* A tree of files, as in Obsidian. A drawer on small screens. On wide screens it is the sidebar, or not shown. */}
 <nav
   id="navigation"
   popover
   aria-label="Main"
   class:list={[
-    "fixed top-14 right-auto bottom-0 left-0 h-auto max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-white px-4 pt-6 pb-4 shadow-lg ring-1 shadow-zinc-900/10 ring-zinc-900/7.5 backdrop:top-14 backdrop:bg-zinc-400/20 backdrop:backdrop-blur-xs motion-safe:max-lg:-translate-x-full motion-safe:max-lg:transition-[translate,display,overlay] motion-safe:max-lg:transition-discrete motion-safe:max-lg:duration-500 motion-safe:max-lg:ease-in-out motion-safe:max-lg:open:translate-x-0 motion-safe:max-lg:starting:open:-translate-x-full min-[416px]:max-w-sm sm:px-6 sm:pb-10 dark:bg-zinc-900 dark:ring-zinc-800 dark:backdrop:bg-black/40",
+    "fixed top-14 right-auto bottom-0 left-0 h-auto max-h-none w-64 max-w-[80vw] overflow-y-auto overscroll-contain bg-zinc-50 px-2 py-3 shadow-lg ring-1 shadow-zinc-900/10 ring-zinc-900/7.5 backdrop:top-14 backdrop:bg-zinc-400/20 backdrop:backdrop-blur-xs motion-safe:max-lg:-translate-x-full motion-safe:max-lg:transition-[translate,display,overlay] motion-safe:max-lg:transition-discrete motion-safe:max-lg:duration-300 motion-safe:max-lg:ease-in-out motion-safe:max-lg:open:translate-x-0 motion-safe:max-lg:starting:open:-translate-x-full dark:bg-zinc-900 dark:ring-zinc-800 dark:backdrop:bg-black/40",
     sidebar
-      ? "lg:static lg:mt-10 lg:block lg:w-auto lg:max-w-none lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0 dark:lg:bg-transparent"
+      ? "lg:static lg:mt-6 lg:block lg:w-auto lg:max-w-none lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0 dark:lg:bg-transparent"
       : "lg:hidden",
   ]}
 >
-  <ul>
+  <ul class="space-y-1">
     {
-      groups.map(({ title, links }, groupIndex) => {
-        const active = links.findIndex(({ href }) => href === path);
-        return (
-          <li class:list={["relative", groupIndex > 0 && "mt-6", !showFirst && (groupIndex === 0 ? "lg:hidden" : "lg:mt-0")]}>
-            <h2 class="text-xs font-semibold text-zinc-900 dark:text-white">{title}</h2>
-            <div class="relative mt-3 pl-2">
-              {active >= 0 && (
-                <div
-                  id="visible-sections"
-                  data-page={active}
-                  class="absolute inset-x-0 rounded-lg bg-zinc-800/2.5 transition-[top,height] duration-200 motion-reduce:transition-none dark:bg-white/2.5"
-                  style={`top:${active * 2}rem;height:2rem`}
-                />
-              )}
-              <div class="absolute inset-y-0 left-2 w-px bg-zinc-900/10 dark:bg-white/5" />
-              {active >= 0 && (
-                <div class="absolute left-2 h-6 w-px bg-emerald-500" style={`top:${active * 2 + 0.25}rem`} />
-              )}
-              <ul class="border-l border-transparent">
-                {links.map(({ title, href }, i) => (
+      groups.map(({ title, links }) => (
+        <li>
+          <details open class="group/folder">
+            <summary class={`${row} cursor-pointer list-none gap-1 pl-1 font-medium select-none [&::-webkit-details-marker]:hidden`}>
+              <Icon name="mdi:chevron-right" class={`${chevron} group-open/folder:rotate-90`} />
+              {title}
+            </summary>
+            <ul class={`${guide} ml-[0.71875rem] pl-1`}>
+              {links.map(({ title, href }) => {
+                const open = href === path;
+                const nested = open && sections.length > 0;
+                return (
                   <li class="relative">
                     <a
                       href={href}
-                      aria-current={i === active ? "page" : undefined}
-                      class:list={[link, "pl-4", i === active ? "text-zinc-900 dark:text-white" : idle]}
+                      aria-current={open ? "page" : undefined}
+                      class={`${row} pl-5 aria-[current=page]:bg-zinc-900/7.5 aria-[current=page]:text-zinc-900 dark:aria-[current=page]:bg-white/8 dark:aria-[current=page]:text-white`}
                     >
                       <span class="truncate">{title}</span>
                     </a>
-                    {i === active && sections.length > 0 && (
-                      <ul>
-                        {sections.map(({ id, title, tag }) => (
-                          <li>
-                            <a href={`#${id}`} data-section={id} class:list={[link, "scroll-my-14 pl-7", idle]}>
-                              <span class="truncate">{title}</span>
-                              {tag && <Tag small color="zinc">{tag}</Tag>}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
+                    {nested && (
+                      <>
+                        <button
+                          type="button"
+                          aria-label={`Sections of ${title}`}
+                          aria-expanded="true"
+                          aria-controls="page-sections"
+                          class="group/toggle absolute top-0 left-0 flex h-7 w-5 cursor-pointer items-center justify-center rounded-md pointer-coarse:h-9"
+                        >
+                          <Icon name="mdi:chevron-right" class={`${chevron} group-aria-expanded/toggle:rotate-90`} />
+                        </button>
+                        <ul id="page-sections" class={`${guide} ml-2.5 pl-1`}>
+                          {sections.map(({ id, title, tag }) => (
+                            <li>
+                              <a
+                                href={`#${id}`}
+                                data-section={id}
+                                title={title}
+                                class={`${row} scroll-my-14 justify-between gap-2 pl-2.5 before:absolute before:inset-y-1 before:-left-[5px] before:w-px aria-[current=location]:text-emerald-700 aria-[current=location]:before:bg-emerald-500 dark:aria-[current=location]:text-emerald-400`}
+                              >
+                                <span class="truncate">{title}</span>
+                                {tag && <Tag small color="zinc">{tag}</Tag>}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
                     )}
                   </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        );
-      })
+                );
+              })}
+            </ul>
+          </details>
+        </li>
+      ))
     }
-    <li class="sticky bottom-0 z-10 mt-6 min-[416px]:hidden">
+    <li class="px-1 pt-4 min-[416px]:hidden">
       <Button href="/#contact" class="w-full">Contact</Button>
     </li>
   </ul>
@@ -89,55 +97,49 @@ const idle = "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:te
 
 <script>
   const nav = document.querySelector<HTMLElement>("#navigation")!;
+  const toggle = nav.querySelector<HTMLElement>("[aria-controls='page-sections']");
 
-  // A section link stays on the page, so the drawer has to be closed by hand.
   nav.addEventListener("click", (event) => {
-    if ((event.target as Element).closest("a") && nav.matches(":popover-open")) {
-      nav.hidePopover();
+    const target = event.target as Element;
+    // A section link stays on the page, so the drawer has to be closed by hand.
+    if (target.closest("a") && nav.matches(":popover-open")) nav.hidePopover();
+    if (toggle?.contains(target)) {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      document.getElementById("page-sections")!.hidden = !open;
     }
   });
 
-  // The grey box covers the page and the sections that are on the screen now.
-  const box = document.querySelector<HTMLElement>("#visible-sections");
+  // Marks the one section that is being read.
   const links = [...nav.querySelectorAll<HTMLElement>("[data-section]")];
   const headings = links.map((link) => document.getElementById(link.dataset.section!)!);
 
-  if (box && links.length > 0) {
-    let last = "";
+  if (links.length > 0) {
+    let current = -1;
+    const show = () => links[current]?.scrollIntoView({ block: "nearest" });
     const update = () => {
-      // Measured from where a heading stops after a click on its link.
+      // Measured from where a heading stops after a click on its link. Scrolling
+      // stops on whole pixels, so allow for one.
       const tops = headings.map(
         (heading) =>
           heading.getBoundingClientRect().top - parseFloat(getComputedStyle(heading).scrollMarginTop)
       );
-      const visible = tops.flatMap((top, i) => {
-        // Scrolling stops on whole pixels, so allow for one.
-        const end = tops[i + 1] ?? Infinity;
-        return top < innerHeight && end > 1 ? [i + 1] : [];
-      });
-      // Line 0 is the page itself, for the part above the first section.
-      if (tops[0] > 1) visible.unshift(0);
-
-      const first = visible[0] ?? 0;
-      const count = Math.max(visible.length, 1);
-      if (`${first} ${count}` === last) return;
-      last = `${first} ${count}`;
-      box.style.top = `${(Number(box.dataset.page) + first) * 2}rem`;
-      box.style.height = `${count * 2}rem`;
-      links.forEach((link, i) => {
-        if (i + 1 === first) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
+      let next = tops.findLastIndex((top) => top <= 1);
+      // The last sections cannot scroll up that far. At the end of the page, use
+      // the one that was clicked, or else the last one.
+      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 1) {
+        const clicked = headings.findIndex(({ id }) => `#${id}` === location.hash);
+        next = clicked > next ? clicked : headings.length - 1;
+      }
+      if (next === current) return;
+      links[current]?.removeAttribute("aria-current");
+      links[next]?.setAttribute("aria-current", "location");
+      current = next;
       show();
-    };
-    // Keeps the box in view when the list is longer than the screen.
-    const show = () => {
-      const [first, count] = last.split(" ").map(Number);
-      links[first + count - 2]?.scrollIntoView({ block: "nearest" });
-      links[first - 1]?.scrollIntoView({ block: "nearest" });
     };
     addEventListener("scroll", update, { passive: true });
     addEventListener("resize", update);
+    addEventListener("hashchange", update);
     nav.addEventListener("toggle", show);
     update();
   }
