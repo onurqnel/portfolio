@@ -2,6 +2,8 @@ import type { ImageMetadata } from 'astro';
 import { z } from 'zod';
 import algonquinCollege from '~/assets/education/algonquin-college.png';
 import uottawa from '~/assets/education/uottawa.png';
+import lab2life from '~/assets/experience/lab2life.png';
+import nova from '~/assets/experience/nova.png';
 
 export const ConfigSchema = z.object({
     social: z.array(z.object({
@@ -33,27 +35,33 @@ export const email = 'oonel101@uottawa.ca';
 export interface Experience {
     organisation: string;
     role: string;
+    type: string;
     dates: string;
-    details: string[];
+    summary: string;
+    tech: Tool[];
+    logo: ImageMetadata;
+    link?: string;
 }
 
-// PLACEHOLDER: replace both entries, with dates written as 'Sep 2025 – Present'.
-// An empty list removes the section from the home page.
 export const experience: Experience[] = [
     {
-        organisation: '[Placeholder: organisation]',
-        role: '[Placeholder: role]',
-        dates: '[Mon YYYY – Mon YYYY]',
-        details: [
-            '[Placeholder: what I built or was responsible for]',
-            '[Placeholder: what changed because of it]',
-        ],
+        organisation: 'NOVA Spatial, via Riipen',
+        role: 'Software Engineer',
+        type: 'Full-Time Contract · Remote',
+        dates: 'Jan 2026 – Aug 2026',
+        summary: 'Designed and built the website and platform for a Dolby Atmos mixing studio as its only developer, from architecture to production.',
+        tech: ['TypeScript', 'Next.js', 'React', 'shadcn/ui', 'Supabase'],
+        logo: nova,
+        link: 'https://nova-spatial.com',
     },
     {
-        organisation: '[Placeholder: earlier organisation]',
-        role: '[Placeholder: role]',
-        dates: '[Mon YYYY – Mon YYYY]',
-        details: ['[Placeholder: what I built or was responsible for]'],
+        organisation: 'uOttawa Lab2Life',
+        role: 'Web Developer',
+        type: 'Student Club · Volunteer',
+        dates: 'Sep 2025 – Dec 2025',
+        summary: 'Built the club’s web app, where students can join, read career articles, listen to podcasts, and find events.',
+        tech: ['JavaScript', 'Next.js', 'React', 'Tailwind CSS'],
+        logo: lab2life,
     },
 ];
 
@@ -80,69 +88,49 @@ export const education: Education[] = [
 ];
 
 // The icons in `logos:` have their own colours, and the others take the text
-// colour. Ideas without a logo, such as RAG, use a plain `mdi:` icon.
-interface Skill {
-    name: string;
-    icon: string;
-    /** Colours for a logo that is too dark to see in dark mode. */
-    color?: string;
-}
+// colour. Ideas without a logo, such as RAG, use a plain `mdi:` icon. `color` is
+// for a logo that is too dark to see in dark mode.
+export const tools = {
+    'AI Agents': { icon: 'mdi:robot-outline' },
+    'Tool Calling': { icon: 'mdi:wrench-outline' },
+    RAG: { icon: 'mdi:text-search' },
+    MCP: { icon: 'mcp' },
+    'LLM Evaluation': { icon: 'mdi:clipboard-check-outline' },
+    LangGraph: { icon: 'langgraph' },
+    LangChain: { icon: 'logos:langchain-icon', color: 'dark:fill-white' },
+    LangSmith: { icon: 'langsmith' },
+    n8n: { icon: 'logos:n8n-icon' },
+    FastAPI: { icon: 'logos:fastapi-icon' },
+    'Node.js': { icon: 'logos:nodejs-icon' },
+    'REST APIs': { icon: 'mdi:api' },
+    PostgreSQL: { icon: 'logos:postgresql' },
+    'Vector Databases': { icon: 'mdi:database-search-outline' },
+    Pandas: { icon: 'pandas', color: 'text-[#130754] dark:text-white' },
+    Python: { icon: 'logos:python' },
+    TypeScript: { icon: 'logos:typescript-icon' },
+    JavaScript: { icon: 'logos:javascript' },
+    Java: { icon: 'logos:java' },
+    SQL: { icon: 'mdi:database-outline' },
+    Bash: { icon: 'logos:bash-icon' },
+    React: { icon: 'logos:react' },
+    'Next.js': { icon: 'logos:nextjs-icon', color: 'dark:invert' },
+    'Tailwind CSS': { icon: 'logos:tailwindcss-icon' },
+    'shadcn/ui': { icon: 'shadcn' },
+    Docker: { icon: 'logos:docker-icon' },
+    Kubernetes: { icon: 'logos:kubernetes' },
+    'GitHub Actions': { icon: 'logos:github-actions' },
+    Linux: { icon: 'logos:linux-tux' },
+    pytest: { icon: 'pytest' },
+    Playwright: { icon: 'logos:playwright' },
+    Supabase: { icon: 'logos:supabase-icon' },
+} satisfies Record<string, { icon: string; color?: string }>;
 
-export const skills: { area: string; items: Skill[] }[] = [
-    {
-        area: 'AI',
-        items: [
-            { name: 'AI Agents', icon: 'mdi:robot-outline' },
-            { name: 'Tool Calling', icon: 'mdi:wrench-outline' },
-            { name: 'RAG', icon: 'mdi:text-search' },
-            { name: 'MCP', icon: 'mcp' },
-            { name: 'LLM Evaluation', icon: 'mdi:clipboard-check-outline' },
-            { name: 'LangGraph', icon: 'langgraph' },
-            { name: 'LangChain', icon: 'logos:langchain-icon', color: 'dark:fill-white' },
-            { name: 'LangSmith', icon: 'langsmith' },
-            { name: 'n8n', icon: 'logos:n8n-icon' },
-        ],
-    },
-    {
-        area: 'Backend and Data',
-        items: [
-            { name: 'FastAPI', icon: 'logos:fastapi-icon' },
-            { name: 'Node.js', icon: 'logos:nodejs-icon' },
-            { name: 'REST APIs', icon: 'mdi:api' },
-            { name: 'PostgreSQL', icon: 'logos:postgresql' },
-            { name: 'Vector Databases', icon: 'mdi:database-search-outline' },
-            { name: 'Pandas', icon: 'pandas', color: 'text-[#130754] dark:text-white' },
-        ],
-    },
-    {
-        area: 'Languages',
-        items: [
-            { name: 'Python', icon: 'logos:python' },
-            { name: 'TypeScript', icon: 'logos:typescript-icon' },
-            { name: 'JavaScript', icon: 'logos:javascript' },
-            { name: 'Java', icon: 'logos:java' },
-            { name: 'SQL', icon: 'mdi:database-outline' },
-            { name: 'Bash', icon: 'logos:bash-icon' },
-        ],
-    },
-    {
-        area: 'Frontend',
-        items: [
-            { name: 'React', icon: 'logos:react' },
-            { name: 'Next.js', icon: 'logos:nextjs-icon', color: 'dark:invert' },
-            { name: 'Tailwind CSS', icon: 'logos:tailwindcss-icon' },
-            { name: 'shadcn/ui', icon: 'shadcn' },
-        ],
-    },
-    {
-        area: 'Testing and Delivery',
-        items: [
-            { name: 'Docker', icon: 'logos:docker-icon' },
-            { name: 'Kubernetes', icon: 'logos:kubernetes' },
-            { name: 'GitHub Actions', icon: 'logos:github-actions' },
-            { name: 'Linux', icon: 'logos:linux-tux' },
-            { name: 'pytest', icon: 'pytest' },
-            { name: 'Playwright', icon: 'logos:playwright' },
-        ],
-    },
+export type Tool = keyof typeof tools;
+
+export const skills: { area: string; items: Tool[] }[] = [
+    { area: 'AI', items: ['AI Agents', 'Tool Calling', 'RAG', 'MCP', 'LLM Evaluation', 'LangGraph', 'LangChain', 'LangSmith', 'n8n'] },
+    { area: 'Backend and Data', items: ['FastAPI', 'Node.js', 'REST APIs', 'PostgreSQL', 'Supabase', 'Vector Databases', 'Pandas'] },
+    { area: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'Bash'] },
+    { area: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'shadcn/ui'] },
+    { area: 'Testing and Delivery', items: ['Docker', 'Kubernetes', 'GitHub Actions', 'Linux', 'pytest', 'Playwright'] },
 ];
