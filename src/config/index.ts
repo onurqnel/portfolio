@@ -60,7 +60,7 @@ export const experience: Experience[] = [
         type: 'Student Club · Volunteer',
         dates: 'Sep 2025 – Dec 2025',
         summary: 'Built the club’s web app, where students can join, read career articles, listen to podcasts, and find events.',
-        tech: ['JavaScript', 'React', 'Node.js', 'Tailwind CSS'],
+        tech: ['JavaScript', 'Next.js', 'React', 'Tailwind CSS'],
         logo: lab2life,
     },
 ];
