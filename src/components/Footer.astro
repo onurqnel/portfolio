@@ -7,7 +7,8 @@ import { getNavigation } from "~config/navigation";
 const pages = (await getNavigation()).flatMap(({ links }) => links);
 const index = pages.findIndex(({ href }) => href === Astro.url.pathname);
 const previous = pages[index - 1];
-const next = index >= 0 ? pages[index + 1] : undefined;
+// The home page already links to everything, so it has no next page.
+const next = index > 0 ? pages[index + 1] : undefined;
 const title =
   "text-base font-semibold text-zinc-900 transition hover:text-zinc-600 dark:text-white dark:hover:text-zinc-300";
 ---
