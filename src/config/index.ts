@@ -50,7 +50,7 @@ export const experience: Experience[] = [
         type: 'Full-Time Contract · Remote',
         dates: 'Jan 2026 – Aug 2026',
         summary: 'Designed and built the website and platform for a Dolby Atmos mixing studio as its only developer, from architecture to production.',
-        tech: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS'],
+        tech: ['TypeScript', 'Next.js', 'React', 'shadcn/ui', 'Supabase'],
         logo: nova,
         link: 'https://nova-spatial.com',
     },
@@ -60,7 +60,7 @@ export const experience: Experience[] = [
         type: 'Student Club · Volunteer',
         dates: 'Sep 2025 – Dec 2025',
         summary: 'Built the club’s web app, where students can join, read career articles, listen to podcasts, and find events.',
-        tech: ['JavaScript', 'Next.js', 'React', 'Tailwind CSS', 'Supabase', 'Vercel'],
+        tech: ['JavaScript', 'Next.js', 'React', 'Tailwind CSS'],
         logo: lab2life,
     },
 ];
@@ -123,7 +123,6 @@ export const tools = {
     pytest: { icon: 'pytest' },
     Playwright: { icon: 'logos:playwright' },
     Supabase: { icon: 'logos:supabase-icon' },
-    Vercel: { icon: 'logos:vercel-icon', color: 'dark:fill-white' },
 } satisfies Record<string, { icon: string; color?: string }>;
 
 export type Tool = keyof typeof tools;
