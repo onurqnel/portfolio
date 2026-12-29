@@ -7,7 +7,7 @@ import Heading from "~components/Heading.astro";
 import HeroPattern from "~components/HeroPattern.astro";
 import NoteCards from "~components/NoteCards.astro";
 import Prose from "~components/Prose.astro";
-import { config, education, email, experience, resume, skills } from "~config";
+import { config, education, email, experience, skills } from "~config";
 import { projectId, selected } from "~config/projects";
 import portrait from "~/assets/onur-onel.jpeg";
 
@@ -59,7 +59,6 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
     </div>
     <div class="not-prose mt-6 mb-16 flex flex-wrap gap-3">
       <Button href="#projects" arrow="right">See my projects</Button>
-      <Button href={resume} variant="outline">Résumé</Button>
       {profiles.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
     </div>
 
@@ -163,7 +162,6 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
     </p>
     <div class="not-prose flex flex-wrap gap-3">
       <Button href={email && `mailto:${email}`}>{email || "Email address"}</Button>
-      <Button href={resume} variant="outline">Résumé</Button>
       {config.social.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
     </div>
   </Prose>

@@ -33,11 +33,9 @@ export const config: Config = {
     ],
 };
 
-// PLACEHOLDER: both are empty until confirmed, and the site shows a dashed
-// placeholder where each one goes. For the résumé, add the PDF to public/ and
-// set '/onur-onel-resume.pdf'.
+// PLACEHOLDER: empty until confirmed, and the site shows a dashed placeholder
+// where it goes.
 export const email = '';
-export const resume = '';
 
 export interface Experience {
     organisation: string;
