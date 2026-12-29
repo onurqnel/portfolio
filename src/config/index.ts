@@ -2,7 +2,9 @@ import type { ImageMetadata } from 'astro';
 import { z } from 'zod';
 import algonquinCollege from '~/assets/education/algonquin-college.png';
 import uottawa from '~/assets/education/uottawa.png';
+import lab2lifeSite from '~/assets/experience/lab2life-site.png';
 import lab2life from '~/assets/experience/lab2life.png';
+import novaSite from '~/assets/experience/nova-site.png';
 import nova from '~/assets/experience/nova.png';
 
 export const ConfigSchema = z.object({
@@ -39,6 +41,7 @@ export interface Experience {
     dates: string;
     summary: string;
     logo: ImageMetadata;
+    image: { src: ImageMetadata; alt: string };
 }
 
 export const experience: Experience[] = [
@@ -49,6 +52,7 @@ export const experience: Experience[] = [
         dates: 'Jan 2026 – Aug 2026',
         summary: 'Designed and built the website and platform for a Dolby Atmos mixing studio as its only developer, from architecture to production.',
         logo: nova,
+        image: { src: novaSite, alt: 'NOVA Spatial website on a dark background, with a section about Spatial Tone Lock next to a photo of the mixing studio.' },
     },
     {
         organisation: 'uOttawa Lab2Life',
@@ -57,6 +61,7 @@ export const experience: Experience[] = [
         dates: 'Sep 2025 – Dec 2025',
         summary: 'Built the club’s web app, where students can join, read career articles, listen to podcasts, and find events.',
         logo: lab2life,
+        image: { src: lab2lifeSite, alt: 'uOttawa Lab2Life website on a desktop screen, with its latest articles and its event calendar in front.' },
     },
 ];
 
