@@ -68,13 +68,11 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
         <p class="lead mt-0 font-medium text-zinc-900 dark:text-white">
           Software Engineer
         </p>
-        <p>
-          I'm a Computer Science student at the University of Ottawa who builds
-          and deploys full-stack software, AI agents, and RAG systems.
-        </p>
         <p class="mb-0">
-          I take ideas from spec to production in small, tested steps, with
-          evaluations and guardrails that keep AI systems reliable.
+          I'm a Computer Science student at the University of Ottawa who builds
+          and deploys full-stack software, AI agents, and RAG systems. I take
+          ideas from spec to production in small, tested steps, with evaluations
+          and guardrails that keep AI systems reliable.
         </p>
       </div>
       <Image
@@ -88,7 +86,6 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
       />
     </div>
     <div class="not-prose mt-6 mb-16 flex flex-wrap gap-3">
-      <Button href="#projects" arrow="right">See my projects</Button>
       {profiles.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
     </div>
 
