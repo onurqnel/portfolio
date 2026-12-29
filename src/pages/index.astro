@@ -13,7 +13,7 @@ import portrait from "~/assets/onur-onel.jpeg";
 
 const sections = [
   { id: "projects", title: "Projects" },
-  ...(experience.length > 0 ? [{ id: "experience", title: "Experience" }] : []),
+  { id: "experience", title: "Experience" },
   { id: "education", title: "Education" },
   { id: "skills", title: "Skills" },
   { id: "notes", title: "Notes" },
@@ -121,34 +121,30 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
     </div>
     <div class="not-prose mt-10"><Button href="/projects/" variant="text" arrow="right">See all projects</Button></div>
 
-    {
-      experience.length > 0 && (
-        <>
-          <Heading id="experience">Experience</Heading>
-          <div class="not-prose mt-4 divide-y divide-zinc-900/5 border-t border-zinc-900/5 dark:divide-white/5 dark:border-white/5">
-            {experience.map(({ organisation, role, dates, details }) => (
-              <details class="group py-4">
-                <summary class="flex cursor-pointer list-none items-start gap-4 [&::-webkit-details-marker]:hidden">
-                  <span class="grid flex-1 gap-x-6 sm:grid-cols-[1fr_auto]">
-                    <span class={name}>{organisation}</span>
-                    <span class="order-last font-mono text-xs/6 text-zinc-500 sm:order-none sm:text-right dark:text-zinc-400">{dates}</span>
-                    <span class="text-sm text-zinc-600 dark:text-zinc-400">{role}</span>
-                  </span>
-                  <span class="flex items-center gap-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-                    <span class="group-open:hidden">More</span>
-                    <span class="hidden group-open:inline">Less</span>
-                    <Icon name="mdi:chevron-down" class="h-5 w-5 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
-                  </span>
-                </summary>
-                <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-zinc-600 marker:text-zinc-300 dark:text-zinc-400 dark:marker:text-zinc-600">
-                  {details.map((text) => <li>{text}</li>)}
-                </ul>
-              </details>
-            ))}
+    <Heading id="experience">Experience</Heading>
+    <div class="not-prose mt-4 space-y-12 border-t border-zinc-900/5 pt-10 dark:border-white/5">
+      {
+        experience.map(({ organisation, role, type, dates, details, logo, link }) => (
+          <div>
+            <div class="flex items-center gap-4">
+              <Image src={logo} alt="" width={96} densities={[1, 2]} class="size-24 flex-none rounded-2xl dark:ring-1 dark:ring-white/15" />
+              <div>
+                <h3 class={name}>{role}</h3>
+                <p class={detail}>{organisation}</p>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">{type}</p>
+                <p class="mt-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">{dates}</p>
+              </div>
+            </div>
+            <ul class="mt-6 list-disc space-y-2 pl-5 text-sm text-zinc-600 marker:text-zinc-300 sm:ml-28 dark:text-zinc-400 dark:marker:text-zinc-600">
+              {details.map((text) => <li>{text}</li>)}
+            </ul>
+            <p class="mt-4 sm:ml-28">
+              <Button href={link} variant="text" arrow="right">{link.replace("https://", "")}</Button>
+            </p>
           </div>
-        </>
-      )
-    }
+        ))
+      }
+    </div>
 
     <Heading id="education">Education</Heading>
     <div class={grid}>

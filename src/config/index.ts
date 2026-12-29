@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import { z } from 'zod';
 import algonquinCollege from '~/assets/education/algonquin-college.png';
 import uottawa from '~/assets/education/uottawa.png';
+import nova from '~/assets/experience/nova.png';
 
 export const ConfigSchema = z.object({
     social: z.array(z.object({
@@ -33,27 +34,26 @@ export const email = 'oonel101@uottawa.ca';
 export interface Experience {
     organisation: string;
     role: string;
+    type: string;
     dates: string;
     details: string[];
+    logo: ImageMetadata;
+    link: string;
 }
 
-// PLACEHOLDER: replace both entries, with dates written as 'Sep 2025 – Present'.
-// An empty list removes the section from the home page.
 export const experience: Experience[] = [
     {
-        organisation: '[Placeholder: organisation]',
-        role: '[Placeholder: role]',
-        dates: '[Mon YYYY – Mon YYYY]',
+        organisation: 'NOVA Spatial, via Riipen',
+        role: 'Software Engineer',
+        type: 'Full-Time Contract · Remote',
+        dates: 'Jan 2026 – Aug 2026',
         details: [
-            '[Placeholder: what I built or was responsible for]',
-            '[Placeholder: what changed because of it]',
+            'Served as the sole full-stack developer for NOVA Spatial, a Dolby Atmos mixing studio under Collide Entertainment Inc.',
+            'Designed and built the studio’s website and platform, from architecture to production.',
+            'Used TypeScript, Next.js, React, and Tailwind CSS to create a responsive application.',
         ],
-    },
-    {
-        organisation: '[Placeholder: earlier organisation]',
-        role: '[Placeholder: role]',
-        dates: '[Mon YYYY – Mon YYYY]',
-        details: ['[Placeholder: what I built or was responsible for]'],
+        logo: nova,
+        link: 'https://nova-spatial.com',
     },
 ];
 
