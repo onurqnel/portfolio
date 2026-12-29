@@ -194,7 +194,7 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
     </p>
     <div class="not-prose flex flex-wrap gap-3">
       <Button href={`mailto:${email}`} icon="mdi:email-outline">{email}</Button>
-      {config.social.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
+      {config.social.filter(({ name }) => name === "LinkedIn").map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
     </div>
   </Prose>
 </Layout>
