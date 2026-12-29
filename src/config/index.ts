@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import { z } from 'zod';
 import algonquinCollege from '~/assets/education/algonquin-college.png';
 import uottawa from '~/assets/education/uottawa.png';
+import lab2life from '~/assets/experience/lab2life.png';
 import nova from '~/assets/experience/nova.png';
 
 export const ConfigSchema = z.object({
@@ -38,7 +39,7 @@ export interface Experience {
     dates: string;
     details: string[];
     logo: ImageMetadata;
-    link: string;
+    link?: string;
 }
 
 export const experience: Experience[] = [
@@ -54,6 +55,18 @@ export const experience: Experience[] = [
         ],
         logo: nova,
         link: 'https://nova-spatial.com',
+    },
+    {
+        organisation: 'uOttawa Lab2Life',
+        role: 'Web Developer',
+        type: 'Student Club',
+        dates: 'Sep 2025 – Dec 2025',
+        details: [
+            'Developed the web app for a club that helps students explore careers in healthcare and medicine, with member sign-up, articles, podcasts, and an event calendar.',
+            'Built it with Next.js, React, JavaScript, and Tailwind CSS, with Supabase for the backend, and deployed it on Vercel.',
+            'Focused on responsive, accessible design and improved usability across the platform.',
+        ],
+        logo: lab2life,
     },
 ];
 

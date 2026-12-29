@@ -138,9 +138,11 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
             <ul class="mt-6 list-disc space-y-2 pl-5 text-sm text-zinc-600 marker:text-zinc-300 sm:ml-28 dark:text-zinc-400 dark:marker:text-zinc-600">
               {details.map((text) => <li>{text}</li>)}
             </ul>
-            <p class="mt-4 sm:ml-28">
-              <Button href={link} variant="text" arrow="right">{link.replace("https://", "")}</Button>
-            </p>
+            {link && (
+              <p class="mt-4 sm:ml-28">
+                <Button href={link} variant="text" arrow="right">{link.replace("https://", "")}</Button>
+              </p>
+            )}
           </div>
         ))
       }
