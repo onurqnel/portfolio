@@ -7,6 +7,7 @@ const index = pages.findIndex(({ href }) => href === Astro.url.pathname);
 const previous = pages[index - 1];
 // The home page already links to everything, so it has no next page.
 const next = index > 0 ? pages[index + 1] : undefined;
+const year = Math.max(2027, new Date().getFullYear());
 const title =
   "text-base font-semibold text-zinc-900 transition hover:text-zinc-600 dark:text-white dark:hover:text-zinc-300";
 ---
@@ -31,6 +32,6 @@ const title =
     )
   }
   <p class="border-t border-zinc-900/5 pt-8 text-center text-xs text-zinc-600 dark:border-white/5 dark:text-zinc-400">
-    &copy; {new Date().getFullYear()} Onur Onel
+    &copy; {year} Onur Onel
   </p>
 </footer>
