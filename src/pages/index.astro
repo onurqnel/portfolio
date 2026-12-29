@@ -20,6 +20,32 @@ const sections = [
   { id: "notes", title: "Notes" },
   { id: "contact", title: "Contact" },
 ];
+// Tells search engines the name of the site and who it is about.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "Onur Onel",
+      alternateName: "onuronel.dev",
+      url: Astro.site,
+    },
+    {
+      "@type": "ProfilePage",
+      url: Astro.site,
+      mainEntity: {
+        "@type": "Person",
+        name: "Onur Onel",
+        url: Astro.site,
+        image: new URL("/og.png", Astro.site),
+        jobTitle: "Software Engineer",
+        affiliation: { "@type": "CollegeOrUniversity", name: "University of Ottawa" },
+        alumniOf: { "@type": "CollegeOrUniversity", name: "Algonquin College" },
+        sameAs: config.social.map(({ url }) => url),
+      },
+    },
+  ],
+};
 const grid =
   "not-prose mt-4 grid grid-cols-1 gap-8 border-t border-zinc-900/5 pt-10 sm:grid-cols-2 dark:border-white/5";
 const name = "text-sm font-semibold text-zinc-900 dark:text-white";
@@ -28,18 +54,19 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
 
 <Layout
   title="Onur Onel | Software Engineer"
-  description="I build backend systems and AI tools that show how they reached an answer. See my projects, experience, notes and contact details."
+  description="Onur Onel, Software Engineer and Computer Science student at the University of Ottawa. I build backend systems and AI tools. See my projects, skills and notes."
   sections={sections}
   sidebar={false}
   narrow
 >
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <HeroPattern />
   <Prose>
     <div class="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
       <div>
         <h1 class="mt-0!">Onur Onel</h1>
         <p class="lead mt-0 font-medium text-zinc-900 dark:text-white">
-          Software engineer and computer science student at the University of Ottawa
+          Software Engineer and Computer Science Student at the University of Ottawa
         </p>
         <p class="lead mb-0">
           I build backend systems and AI tools that show how they reached an
