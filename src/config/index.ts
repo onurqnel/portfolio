@@ -129,7 +129,7 @@ export type Tool = keyof typeof tools;
 
 export const skills: { area: string; items: Tool[] }[] = [
     { area: 'AI', items: ['AI Agents', 'Tool Calling', 'RAG', 'MCP', 'LLM Evaluation', 'LangGraph', 'LangChain', 'LangSmith', 'n8n'] },
-    { area: 'Backend and Data', items: ['FastAPI', 'Node.js', 'REST APIs', 'PostgreSQL', 'Vector Databases', 'Pandas'] },
+    { area: 'Backend and Data', items: ['FastAPI', 'Node.js', 'REST APIs', 'PostgreSQL', 'Supabase', 'Vector Databases', 'Pandas'] },
     { area: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'Bash'] },
     { area: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'shadcn/ui'] },
     { area: 'Testing and Delivery', items: ['Docker', 'Kubernetes', 'GitHub Actions', 'Linux', 'pytest', 'Playwright'] },
