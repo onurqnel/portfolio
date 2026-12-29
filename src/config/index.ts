@@ -1,4 +1,7 @@
+import type { ImageMetadata } from 'astro';
 import { z } from 'zod';
+import algonquinCollege from '~/assets/education/algonquin-college.png';
+import uottawa from '~/assets/education/uottawa.png';
 
 export const ConfigSchema = z.object({
     social: z.array(z.object({
@@ -63,16 +66,25 @@ export const experience: Experience[] = [
     },
 ];
 
-export const education = [
+export interface Education {
+    school: string;
+    award: string;
+    dates: string;
+    logo: ImageMetadata;
+}
+
+export const education: Education[] = [
     {
         school: 'University of Ottawa',
         award: 'BSc in Computer Science',
         dates: 'In progress',
+        logo: uottawa,
     },
     {
         school: 'Algonquin College',
         award: 'Diploma in Computer Programming',
         dates: '2022 – 2024',
+        logo: algonquinCollege,
     },
 ];
 
