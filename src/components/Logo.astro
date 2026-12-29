@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import logo from "~/assets/logo.png";
 ---
 
-<a href="/" class="flex h-6 items-center gap-1.5 text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
-  <Image src={logo} alt="" height={28} densities={[1, 2, 3]} loading="eager" class="-my-0.5 h-7 w-auto" />
-  Onur Onel
+<a href="/" class="relative flex h-6 items-center justify-center">
+  <span class="absolute size-12 pointer-fine:hidden"></span>
+  <Image src={logo} alt="Onur Onel, home page" height={32} densities={[1, 2, 3]} loading="eager" class="-my-1 h-8 w-auto max-w-none" />
 </a>
