@@ -62,17 +62,11 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <HeroPattern />
   <Prose>
-    <div class="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between sm:gap-12">
+    <div class="grid grid-cols-[1fr_auto] items-center gap-6 sm:items-start sm:gap-x-12 sm:gap-y-8">
       <div>
         <h1 class="mt-0!">Onur Onel</h1>
-        <p class="lead mt-0 font-medium text-zinc-900 dark:text-white">
+        <p class="lead mt-0 mb-0! font-medium text-zinc-900 dark:text-white">
           Software Engineer
-        </p>
-        <p class="mb-0">
-          I'm a Computer Science student at the University of Ottawa who builds
-          and deploys full-stack software, AI agents, and RAG systems. I take
-          ideas from spec to production in small, tested steps, with evaluations
-          and guardrails that keep AI systems reliable.
         </p>
       </div>
       <Image
@@ -82,8 +76,14 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
         densities={[1, 2]}
         loading="eager"
         fetchpriority="high"
-        class="m-0! size-28 flex-none rounded-full object-cover ring-1 ring-zinc-900/10 sm:size-36 dark:ring-white/10"
+        class="m-0! size-28 rounded-full object-cover ring-1 ring-zinc-900/10 sm:row-span-2 sm:size-36 dark:ring-white/10"
       />
+      <p class="col-span-2 my-0! sm:col-span-1">
+        I'm a Computer Science student at the University of Ottawa who builds
+        and deploys full-stack software, AI agents, and RAG systems. I take
+        ideas from spec to production in small, tested steps, with evaluations
+        and guardrails that keep AI systems reliable.
+      </p>
     </div>
     <div class="not-prose mt-6 mb-16 flex flex-wrap gap-3">
       {config.social.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
