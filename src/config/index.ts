@@ -37,7 +37,8 @@ export interface Experience {
     role: string;
     type: string;
     dates: string;
-    details: string[];
+    summary: string;
+    tech: Tool[];
     logo: ImageMetadata;
     link?: string;
 }
@@ -48,11 +49,8 @@ export const experience: Experience[] = [
         role: 'Software Engineer',
         type: 'Full-Time Contract · Remote',
         dates: 'Jan 2026 – Aug 2026',
-        details: [
-            'Served as the sole full-stack developer for NOVA Spatial, a Dolby Atmos mixing studio under Collide Entertainment Inc.',
-            'Designed and built the studio’s website and platform, from architecture to production.',
-            'Used TypeScript, Next.js, React, and Tailwind CSS to create a responsive application.',
-        ],
+        summary: 'Designed and built the website and platform for a Dolby Atmos mixing studio as its only developer, from architecture to production.',
+        tech: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS'],
         logo: nova,
         link: 'https://nova-spatial.com',
     },
@@ -61,11 +59,8 @@ export const experience: Experience[] = [
         role: 'Web Developer',
         type: 'Student Club',
         dates: 'Sep 2025 – Dec 2025',
-        details: [
-            'Developed the web app for a club that helps students explore careers in healthcare and medicine, with member sign-up, articles, podcasts, and an event calendar.',
-            'Built it with Next.js, React, JavaScript, and Tailwind CSS, with Supabase for the backend, and deployed it on Vercel.',
-            'Focused on responsive, accessible design and improved usability across the platform.',
-        ],
+        summary: 'Built the club’s web app, where students can join, read career articles, listen to podcasts, and find events.',
+        tech: ['JavaScript', 'Next.js', 'React', 'Tailwind CSS', 'Supabase', 'Vercel'],
         logo: lab2life,
     },
 ];
@@ -93,69 +88,50 @@ export const education: Education[] = [
 ];
 
 // The icons in `logos:` have their own colours, and the others take the text
-// colour. Ideas without a logo, such as RAG, use a plain `mdi:` icon.
-interface Skill {
-    name: string;
-    icon: string;
-    /** Colours for a logo that is too dark to see in dark mode. */
-    color?: string;
-}
+// colour. Ideas without a logo, such as RAG, use a plain `mdi:` icon. `color` is
+// for a logo that is too dark to see in dark mode.
+export const tools = {
+    'AI Agents': { icon: 'mdi:robot-outline' },
+    'Tool Calling': { icon: 'mdi:wrench-outline' },
+    RAG: { icon: 'mdi:text-search' },
+    MCP: { icon: 'mcp' },
+    'LLM Evaluation': { icon: 'mdi:clipboard-check-outline' },
+    LangGraph: { icon: 'langgraph' },
+    LangChain: { icon: 'logos:langchain-icon', color: 'dark:fill-white' },
+    LangSmith: { icon: 'langsmith' },
+    n8n: { icon: 'logos:n8n-icon' },
+    FastAPI: { icon: 'logos:fastapi-icon' },
+    'Node.js': { icon: 'logos:nodejs-icon' },
+    'REST APIs': { icon: 'mdi:api' },
+    PostgreSQL: { icon: 'logos:postgresql' },
+    'Vector Databases': { icon: 'mdi:database-search-outline' },
+    Pandas: { icon: 'pandas', color: 'text-[#130754] dark:text-white' },
+    Python: { icon: 'logos:python' },
+    TypeScript: { icon: 'logos:typescript-icon' },
+    JavaScript: { icon: 'logos:javascript' },
+    Java: { icon: 'logos:java' },
+    SQL: { icon: 'mdi:database-outline' },
+    Bash: { icon: 'logos:bash-icon' },
+    React: { icon: 'logos:react' },
+    'Next.js': { icon: 'logos:nextjs-icon', color: 'dark:invert' },
+    'Tailwind CSS': { icon: 'logos:tailwindcss-icon' },
+    'shadcn/ui': { icon: 'shadcn' },
+    Docker: { icon: 'logos:docker-icon' },
+    Kubernetes: { icon: 'logos:kubernetes' },
+    'GitHub Actions': { icon: 'logos:github-actions' },
+    Linux: { icon: 'logos:linux-tux' },
+    pytest: { icon: 'pytest' },
+    Playwright: { icon: 'logos:playwright' },
+    Supabase: { icon: 'logos:supabase-icon' },
+    Vercel: { icon: 'logos:vercel-icon', color: 'dark:fill-white' },
+} satisfies Record<string, { icon: string; color?: string }>;
 
-export const skills: { area: string; items: Skill[] }[] = [
-    {
-        area: 'AI',
-        items: [
-            { name: 'AI Agents', icon: 'mdi:robot-outline' },
-            { name: 'Tool Calling', icon: 'mdi:wrench-outline' },
-            { name: 'RAG', icon: 'mdi:text-search' },
-            { name: 'MCP', icon: 'mcp' },
-            { name: 'LLM Evaluation', icon: 'mdi:clipboard-check-outline' },
-            { name: 'LangGraph', icon: 'langgraph' },
-            { name: 'LangChain', icon: 'logos:langchain-icon', color: 'dark:fill-white' },
-            { name: 'LangSmith', icon: 'langsmith' },
-            { name: 'n8n', icon: 'logos:n8n-icon' },
-        ],
-    },
-    {
-        area: 'Backend and Data',
-        items: [
-            { name: 'FastAPI', icon: 'logos:fastapi-icon' },
-            { name: 'Node.js', icon: 'logos:nodejs-icon' },
-            { name: 'REST APIs', icon: 'mdi:api' },
-            { name: 'PostgreSQL', icon: 'logos:postgresql' },
-            { name: 'Vector Databases', icon: 'mdi:database-search-outline' },
-            { name: 'Pandas', icon: 'pandas', color: 'text-[#130754] dark:text-white' },
-        ],
-    },
-    {
-        area: 'Languages',
-        items: [
-            { name: 'Python', icon: 'logos:python' },
-            { name: 'TypeScript', icon: 'logos:typescript-icon' },
-            { name: 'JavaScript', icon: 'logos:javascript' },
-            { name: 'Java', icon: 'logos:java' },
-            { name: 'SQL', icon: 'mdi:database-outline' },
-            { name: 'Bash', icon: 'logos:bash-icon' },
-        ],
-    },
-    {
-        area: 'Frontend',
-        items: [
-            { name: 'React', icon: 'logos:react' },
-            { name: 'Next.js', icon: 'logos:nextjs-icon', color: 'dark:invert' },
-            { name: 'Tailwind CSS', icon: 'logos:tailwindcss-icon' },
-            { name: 'shadcn/ui', icon: 'shadcn' },
-        ],
-    },
-    {
-        area: 'Testing and Delivery',
-        items: [
-            { name: 'Docker', icon: 'logos:docker-icon' },
-            { name: 'Kubernetes', icon: 'logos:kubernetes' },
-            { name: 'GitHub Actions', icon: 'logos:github-actions' },
-            { name: 'Linux', icon: 'logos:linux-tux' },
-            { name: 'pytest', icon: 'pytest' },
-            { name: 'Playwright', icon: 'logos:playwright' },
-        ],
-    },
+export type Tool = keyof typeof tools;
+
+export const skills: { area: string; items: Tool[] }[] = [
+    { area: 'AI', items: ['AI Agents', 'Tool Calling', 'RAG', 'MCP', 'LLM Evaluation', 'LangGraph', 'LangChain', 'LangSmith', 'n8n'] },
+    { area: 'Backend and Data', items: ['FastAPI', 'Node.js', 'REST APIs', 'PostgreSQL', 'Vector Databases', 'Pandas'] },
+    { area: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'Bash'] },
+    { area: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'shadcn/ui'] },
+    { area: 'Testing and Delivery', items: ['Docker', 'Kubernetes', 'GitHub Actions', 'Linux', 'pytest', 'Playwright'] },
 ];

@@ -1,0 +1,26 @@
+---
+import { Icon } from "astro-icon/components";
+import { tools, type Tool } from "~config";
+
+interface Props {
+  names: Tool[];
+  class?: string;
+}
+
+const { names, class: className } = Astro.props;
+const items = names.map((name) => {
+  const tool: { icon: string; color?: string } = tools[name];
+  return { name, color: "text-zinc-600 dark:text-zinc-300", ...tool };
+});
+---
+
+<ul class:list={["flex flex-wrap gap-2", className]}>
+  {
+    items.map(({ name, icon, color }) => (
+      <li class="flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-zinc-900 shadow-xs ring-1 ring-zinc-900/10 ring-inset dark:bg-white/5 dark:text-white dark:ring-white/10">
+        <Icon name={icon} class:list={["size-5 flex-none", color]} aria-hidden="true" />
+        {name}
+      </li>
+    ))
+  }
+</ul>
