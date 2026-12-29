@@ -13,8 +13,8 @@ import portrait from "~/assets/onur-onel.jpeg";
 
 // Projects is left out, because the menu already links to the projects page.
 const sections = [
-  { id: "experience", title: "Experience" },
   { id: "notes", title: "Notes" },
+  { id: "experience", title: "Experience" },
   { id: "contact", title: "Contact" },
 ];
 // Tells search engines the name of the site and who it is about.
@@ -119,6 +119,9 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
     </div>
     <div class="not-prose mt-10"><Button href="/projects/" variant="text" arrow="right">See all projects</Button></div>
 
+    <Heading id="notes">Notes</Heading>
+    <div class="mt-4 border-t border-zinc-900/5 pt-10 dark:border-white/5"><NoteCards /></div>
+
     <Heading id="experience">Experience</Heading>
     <div class="not-prose mt-4 space-y-12 border-t border-zinc-900/5 pt-10 dark:border-white/5">
       {
@@ -147,9 +150,6 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
         ))
       }
     </div>
-
-    <Heading id="notes">Notes</Heading>
-    <div class="mt-4 border-t border-zinc-900/5 pt-10 dark:border-white/5"><NoteCards /></div>
 
     <Heading id="contact">Contact</Heading>
     <p class="lead">
