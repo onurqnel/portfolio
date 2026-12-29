@@ -103,10 +103,10 @@ export const skills: { area: string; items: Skill[] }[] = [
             { name: 'Tool Calling', icon: 'mdi:wrench-outline' },
             { name: 'RAG', icon: 'mdi:text-search' },
             { name: 'MCP', icon: 'mcp' },
-            { name: 'Structured Outputs', icon: 'mdi:code-json' },
             { name: 'LLM Evaluation', icon: 'mdi:clipboard-check-outline' },
             { name: 'LangGraph', icon: 'langgraph' },
             { name: 'LangChain', icon: 'logos:langchain-icon', color: 'dark:fill-white' },
+            { name: 'LangSmith', icon: 'langsmith' },
             { name: 'n8n', icon: 'logos:n8n-icon' },
         ],
     },
@@ -129,6 +129,7 @@ export const skills: { area: string; items: Skill[] }[] = [
             { name: 'JavaScript', icon: 'logos:javascript' },
             { name: 'Java', icon: 'logos:java' },
             { name: 'SQL', icon: 'mdi:database-outline' },
+            { name: 'Bash', icon: 'logos:bash-icon' },
         ],
     },
     {
@@ -137,6 +138,7 @@ export const skills: { area: string; items: Skill[] }[] = [
             { name: 'React', icon: 'logos:react' },
             { name: 'Next.js', icon: 'logos:nextjs-icon', color: 'dark:invert' },
             { name: 'Tailwind CSS', icon: 'logos:tailwindcss-icon' },
+            { name: 'shadcn/ui', icon: 'shadcn' },
         ],
     },
     {
