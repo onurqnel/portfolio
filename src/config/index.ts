@@ -15,6 +15,8 @@ export const ConfigSchema = z.object({
 
 export type Config = z.infer<typeof ConfigSchema>;
 
+export const linkedin = 'https://www.linkedin.com/in/onuronel13/';
+
 export const config: Config = {
     social: [
         {
@@ -25,7 +27,7 @@ export const config: Config = {
         {
             name: 'LinkedIn',
             icon: 'mdi:linkedin',
-            url: 'https://www.linkedin.com/in/onuronel13/'
+            url: linkedin
         }
     ],
 };

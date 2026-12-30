@@ -1,19 +1,27 @@
 ---
 import { Image } from "astro:assets";
-import { recommendations } from "~config";
+import { Icon } from "astro-icon/components";
+import { linkedin, recommendations } from "~config";
 ---
 
 <ul class="not-prose grid grid-cols-1 gap-8 lg:grid-cols-2">
   {
     recommendations.map(({ name, title, relation, date, quote, photo }) => (
-      <li class="flex rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-900/7.5 ring-inset dark:bg-white/2.5 dark:ring-white/10">
+      <li class="group relative flex rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-900/7.5 transition duration-300 ring-inset hover:shadow-md hover:shadow-zinc-900/5 hover:ring-emerald-500/60 has-focus-visible:ring-2 has-focus-visible:ring-emerald-500 dark:bg-white/2.5 dark:ring-white/10 dark:hover:shadow-black/5 dark:hover:ring-emerald-400/60">
         <figure class="flex flex-auto flex-col">
           <figcaption class="flex items-center gap-3">
             <Image src={photo} alt="" width={48} densities={[1, 2, 3]} class="size-12 flex-none rounded-full ring-1 ring-zinc-900/10 dark:ring-white/10" />
             <div class="min-w-0">
-              <p class="text-sm font-semibold text-zinc-900 dark:text-white">{name}</p>
+              <p class="text-sm font-semibold text-zinc-900 dark:text-white">
+                <a href={linkedin} aria-label={`${name}, recommendation on LinkedIn`} class="outline-hidden">
+                  {/* Makes the whole card the link. */}
+                  <span class="absolute inset-0 rounded-2xl" />
+                  {name}
+                </a>
+              </p>
               <p class="text-xs text-zinc-600 dark:text-zinc-400">{title}</p>
             </div>
+            <Icon name="mdi:linkedin" class="absolute top-6 right-6 size-5 text-zinc-400 transition group-hover:text-emerald-700 dark:text-zinc-500 dark:group-hover:text-emerald-400" />
           </figcaption>
           <blockquote class="mt-6 text-sm text-pretty text-zinc-600 dark:text-zinc-400">“{quote}”</blockquote>
           <p class="mt-auto flex flex-wrap justify-between gap-x-4 pt-6 text-xs text-zinc-500 dark:text-zinc-400">
