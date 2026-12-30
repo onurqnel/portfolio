@@ -2,7 +2,8 @@
 import { Icon } from "astro-icon/components";
 
 interface Props {
-  href: string;
+  /** Without it this is the button that sends a form. */
+  href?: string;
   variant?: keyof typeof variants;
   arrow?: "left" | "right";
   icon?: string;
@@ -21,6 +22,7 @@ const variants = {
 };
 
 const { href, variant = "primary", arrow, icon, class: className, ...rest } = Astro.props;
+const Element = href ? "a" : "button";
 const shape = "inline-flex gap-0.5 justify-center overflow-hidden text-sm font-medium transition";
 const arrowPath = "m11.5 6.5 3 3.5m0 0-3 3.5m3-3.5h-9";
 const arrowClass = [
@@ -30,7 +32,7 @@ const arrowClass = [
 ];
 ---
 
-<a href={href} class:list={[shape, variants[variant], className]} {...rest}>
+<Element href={href} class:list={[shape, variants[variant], className]} {...rest}>
   {arrow === "left" && (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" class:list={arrowClass}>
       <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d={arrowPath} />
@@ -43,4 +45,4 @@ const arrowClass = [
       <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d={arrowPath} />
     </svg>
   )}
-</a>
+</Element>

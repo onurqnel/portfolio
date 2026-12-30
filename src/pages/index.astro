@@ -6,9 +6,10 @@ import Button from "~components/Button.astro";
 import Heading from "~components/Heading.astro";
 import HeroPattern from "~components/HeroPattern.astro";
 import ExperienceCard from "~components/ExperienceCard.astro";
+import NewsletterCard from "~components/NewsletterCard.astro";
 import NoteCards from "~components/NoteCards.astro";
 import Prose from "~components/Prose.astro";
-import { config, email } from "~config";
+import { config, email, newsletter } from "~config";
 import { projectId, selected } from "~config/projects";
 import portrait from "~/assets/onur-onel.jpeg";
 
@@ -116,6 +117,9 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
     <Heading id="notes" all={{ href: "/posts/", label: "See all notes" }}>Notes</Heading>
     <div class="mt-4 border-t border-zinc-900/5 pt-10 dark:border-white/5"><NoteCards /></div>
 
-    <ExperienceCard />
+    <div class:list={["not-prose mt-16 grid grid-cols-1 gap-8", newsletter && "lg:grid-cols-2"]}>
+      <ExperienceCard />
+      {newsletter && <NewsletterCard username={newsletter} />}
+    </div>
   </Prose>
 </Layout>

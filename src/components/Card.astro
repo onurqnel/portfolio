@@ -1,0 +1,19 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  id: string;
+  icon: string;
+  title: string;
+}
+
+const { id, icon, title } = Astro.props;
+---
+
+<section aria-labelledby={id} class="flex flex-col rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-900/7.5 ring-inset dark:bg-white/2.5 dark:ring-white/10">
+  <h2 id={id} class="flex scroll-mt-24 items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-white">
+    <Icon name={icon} class="size-5 flex-none text-emerald-700 dark:text-emerald-400" />
+    {title}
+  </h2>
+  <slot />
+</section>

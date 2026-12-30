@@ -1,14 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import { Icon } from "astro-icon/components";
+import Card from "./Card.astro";
 import { experience } from "~config";
 ---
 
-<section aria-labelledby="experience" class="not-prose mt-16 rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-900/7.5 ring-inset sm:p-8 dark:bg-white/2.5 dark:ring-white/10">
-  <h2 id="experience" class="flex scroll-mt-24 items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-white">
-    <Icon name="mdi:briefcase-outline" class="size-5 flex-none text-emerald-700 dark:text-emerald-400" />
-    Experience
-  </h2>
+<Card id="experience" icon="mdi:briefcase-outline" title="Experience">
   <ul class="mt-6 space-y-6">
     {
       experience.map(({ organisation, type, role, dates, logo }) => (
@@ -30,4 +26,4 @@ import { experience } from "~config";
       ))
     }
   </ul>
-</section>
+</Card>
