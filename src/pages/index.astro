@@ -5,6 +5,7 @@ import Layout from "~layouts/Layout.astro";
 import Button from "~components/Button.astro";
 import Heading from "~components/Heading.astro";
 import HeroPattern from "~components/HeroPattern.astro";
+import ExperienceCard from "~components/ExperienceCard.astro";
 import NoteCards from "~components/NoteCards.astro";
 import Prose from "~components/Prose.astro";
 import { config, email } from "~config";
@@ -114,5 +115,7 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
 
     <Heading id="notes" all={{ href: "/posts/", label: "See all notes" }}>Notes</Heading>
     <div class="mt-4 border-t border-zinc-900/5 pt-10 dark:border-white/5"><NoteCards /></div>
+
+    <ExperienceCard />
   </Prose>
 </Layout>

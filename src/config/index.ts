@@ -1,4 +1,7 @@
+import type { ImageMetadata } from 'astro';
 import { z } from 'zod';
+import lab2life from '~/assets/experience/lab2life.png';
+import nova from '~/assets/experience/nova.png';
 
 export const ConfigSchema = z.object({
     social: z.array(z.object({
@@ -26,3 +29,28 @@ export const config: Config = {
 };
 
 export const email = 'oonel101@uottawa.ca';
+
+export interface Experience {
+    organisation: string;
+    type: string;
+    role: string;
+    dates: string;
+    logo: ImageMetadata;
+}
+
+export const experience: Experience[] = [
+    {
+        organisation: 'NOVA Spatial',
+        type: 'Contract via Riipen',
+        role: 'Software Engineer',
+        dates: 'Jan – Aug 2026',
+        logo: nova,
+    },
+    {
+        organisation: 'uOttawa Lab2Life',
+        type: 'Volunteer',
+        role: 'Web Developer',
+        dates: 'Sep – Dec 2025',
+        logo: lab2life,
+    },
+];

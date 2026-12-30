@@ -19,7 +19,8 @@ export interface Project {
     source?: string;
 }
 
-// Client work is only on the projects page.
+// Client work is on the home page as experience, so it is only a project on the
+// projects page.
 const client: Project[] = [
     {
         name: 'NOVA Spatial',

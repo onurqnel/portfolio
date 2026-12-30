@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { experience } from "~config";
+---
+
+<section aria-labelledby="experience" class="not-prose mt-16 rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-900/7.5 ring-inset sm:p-8 dark:bg-white/2.5 dark:ring-white/10">
+  <h2 id="experience" class="flex scroll-mt-24 items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-white">
+    <Icon name="mdi:briefcase-outline" class="size-5 flex-none text-emerald-700 dark:text-emerald-400" />
+    Experience
+  </h2>
+  <ul class="mt-6 space-y-6">
+    {
+      experience.map(({ organisation, type, role, dates, logo }) => (
+        <li class="flex items-center gap-4">
+          <div class="flex-none rounded-full bg-white p-1 shadow-sm ring-1 ring-zinc-900/10 dark:bg-zinc-800 dark:ring-white/10">
+            <Image src={logo} alt="" width={40} densities={[1, 2, 3]} class="size-10 rounded-full" />
+          </div>
+          <div class="min-w-0 flex-auto">
+            <div class="flex flex-wrap items-baseline gap-x-2">
+              <h3 class="text-sm font-semibold text-zinc-900 dark:text-white">{organisation}</h3>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400">{type}</p>
+            </div>
+            <div class="mt-1 flex flex-wrap justify-between gap-x-4 text-xs text-zinc-600 dark:text-zinc-400">
+              <p>{role}</p>
+              <p class="text-zinc-500 dark:text-zinc-400">{dates}</p>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
