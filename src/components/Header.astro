@@ -21,22 +21,22 @@ const links = [
   {/* As wide as the page below it, so both have the same edges. */}
   <div class="mx-auto flex h-full items-center justify-between gap-12 lg:max-w-5xl">
     {/* With an open sidebar the logo is in there. */}
-    <div class="flex items-center gap-5 lg:sidebar-open:hidden">
+    <div class="flex items-center gap-3 lg:sidebar-open:hidden">
+      {/* Phones reach the home page from the menu. */}
+      <div class="hidden sm:flex"><Logo /></div>
       <SidebarToggle action="open" />
       <button
         type="button"
         popovertarget="navigation"
         aria-label="Toggle navigation"
-        class="relative flex size-8 items-center justify-center rounded-md transition hover:bg-zinc-900/5 sm:size-6 lg:hidden dark:hover:bg-white/5"
+        class="relative flex size-8 items-center justify-center rounded-md transition hover:bg-zinc-900/5 lg:hidden dark:hover:bg-white/5"
       >
         <span class="absolute size-12 pointer-fine:hidden"></span>
-        <svg viewBox="0 0 10 9" fill="none" stroke-linecap="round" aria-hidden="true" class="w-4 stroke-zinc-900 sm:w-2.5 dark:stroke-white">
+        <svg viewBox="0 0 10 9" fill="none" stroke-linecap="round" aria-hidden="true" class="w-4 stroke-zinc-900 dark:stroke-white">
           <path class="[body:has(#navigation:popover-open)_&]:hidden" d="M.5 1h9M.5 8h9M.5 4.5h9"></path>
           <path class="hidden [body:has(#navigation:popover-open)_&]:block" d="m1.5 1 7 7M8.5 1l-7 7"></path>
         </svg>
       </button>
-      {/* Phones reach the home page from the menu. */}
-      <div class="hidden sm:flex"><Logo /></div>
     </div>
     <SearchButton wide />
     <div class="flex items-center gap-5">
