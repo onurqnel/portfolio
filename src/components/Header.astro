@@ -41,7 +41,8 @@ const links = [
           <path class="hidden [body:has(#navigation:popover-open)_&]:block" d="m1.5 1 7 7M8.5 1l-7 7"></path>
         </svg>
       </button>
-      <Logo />
+      {/* Phones reach the home page from the menu. */}
+      <div class="hidden sm:flex"><Logo /></div>
     </div>
     {!sidebar && <SearchButton wide />}
     <div class="flex items-center gap-5">
