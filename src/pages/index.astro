@@ -11,8 +11,6 @@ import { config, email } from "~config";
 import { projectId, selected } from "~config/projects";
 import portrait from "~/assets/onur-onel.jpeg";
 
-// Projects is left out, because the menu already links to the projects page.
-const sections = [{ id: "notes", title: "Notes" }];
 // Tells search engines the name of the site and who it is about.
 const structuredData = {
   "@context": "https://schema.org",
@@ -48,7 +46,6 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
 <Layout
   title="Onur Onel | Software Engineer"
   description="Onur Onel, Software Engineer. I build and deploy full-stack software, AI agents, and RAG systems, with evaluations and guardrails that keep AI reliable."
-  sections={sections}
   sidebar={false}
   narrow
 >

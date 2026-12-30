@@ -2,7 +2,14 @@
 import Button from "./Button.astro";
 import { getNavigation } from "~config/navigation";
 
-const pages = (await getNavigation()).flatMap(({ links }) => links);
+// An overview is named after its folder, because there is more than one.
+const pages = (await getNavigation()).flatMap((item) =>
+  item.links
+    ? item.links
+        .filter(({ href }) => !href.includes("#"))
+        .map(({ title, href }, i) => ({ title: i === 0 ? item.title : title, href }))
+    : [{ title: item.title, href: item.href }]
+);
 const index = pages.findIndex(({ href }) => href === Astro.url.pathname);
 const previous = pages[index - 1];
 // The home page already links to everything, so it has no next page.
