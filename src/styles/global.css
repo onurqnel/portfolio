@@ -25,6 +25,15 @@
   --container-2xl: 40rem;
   --container-3xl: 50rem;
   --container-5xl: 66rem;
+
+  /* Half of a strip that holds its content twice, so the end meets the start. */
+  --animate-strip: strip 40s linear infinite;
+
+  @keyframes strip {
+    to {
+      translate: -50%;
+    }
+  }
 }
 
 @layer base {
