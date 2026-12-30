@@ -9,6 +9,7 @@ import ExperienceCard from "~components/ExperienceCard.astro";
 import NewsletterCard from "~components/NewsletterCard.astro";
 import NoteCards from "~components/NoteCards.astro";
 import Prose from "~components/Prose.astro";
+import RecommendationCards from "~components/RecommendationCards.astro";
 import { config, email } from "~config";
 import { projectId, selected } from "~config/projects";
 import portrait from "~/assets/onur-onel.jpeg";
@@ -116,5 +117,8 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
       <ExperienceCard />
       <NewsletterCard />
     </div>
+
+    <Heading id="recommendations">Recommendations</Heading>
+    <div class="mt-4 border-t border-zinc-900/5 pt-10 dark:border-white/5"><RecommendationCards /></div>
   </Prose>
 </Layout>

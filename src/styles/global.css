@@ -120,7 +120,7 @@
 }
 
 /* A quote in a note is a remark, so it looks like Protocol's note box. */
-.prose blockquote {
+.prose blockquote:where(:not(.not-prose *)) {
   quotes: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='8' fill='%2300bc7d' stroke='none'/%3E%3Cpath fill='none' d='M6.75 7.75h1.5v3.5'/%3E%3Ccircle cx='8' cy='4' r='.5' fill='none'/%3E%3C/svg%3E");
   background-position: 1rem 1.25rem;
@@ -129,15 +129,15 @@
   @apply my-6 rounded-2xl border border-emerald-500/20 bg-emerald-50/50 p-4 pl-10.5 text-sm/6 font-normal text-emerald-900 not-italic dark:border-emerald-500/30 dark:bg-emerald-500/5 dark:text-emerald-200;
 }
 
-[data-theme='dark'] .prose blockquote {
+[data-theme='dark'] .prose blockquote:where(:not(.not-prose *)) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='%23a4f4cf' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23a4f4cf' fill-opacity='.2' stroke='none'/%3E%3Cpath fill='none' d='M6.75 7.75h1.5v3.5'/%3E%3Ccircle cx='8' cy='4' r='.5' fill='none'/%3E%3C/svg%3E");
 }
 
-.prose blockquote > :first-child {
+.prose blockquote:where(:not(.not-prose *)) > :first-child {
   margin-top: 0;
 }
 
-.prose blockquote > :last-child {
+.prose blockquote:where(:not(.not-prose *)) > :last-child {
   margin-bottom: 0;
 }
 
