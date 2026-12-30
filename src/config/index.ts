@@ -30,7 +30,7 @@ export const config: Config = {
 
 export const email = 'oonel101@uottawa.ca';
 
-/** The Buttondown username. The newsletter card is hidden while this is empty. */
+/** The Buttondown username. While this is empty the newsletter card says that sign-up is not open. */
 export const newsletter: string = '';
 
 export interface Experience {
