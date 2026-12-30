@@ -87,7 +87,7 @@ export const recommendations: Recommendation[] = [
     },
     {
         name: 'Deniz Ozkaymak',
-        title: 'Front End Lab Specialist at Tech Insights',
+        title: 'Front End Lab Specialist at TechInsights',
         relation: 'Worked with Onur on the same team',
         date: 'Feb 2026',
         quote: 'I had the pleasure of working with Onur on a project where he handled the software development. He is highly skilled, solution-oriented, and reliable. His technical expertise and dedication significantly contributed to the success of the project.',
