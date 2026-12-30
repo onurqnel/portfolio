@@ -7,7 +7,7 @@ import Heading from "~components/Heading.astro";
 import HeroPattern from "~components/HeroPattern.astro";
 import NoteCards from "~components/NoteCards.astro";
 import Prose from "~components/Prose.astro";
-import { config, experience } from "~config";
+import { config, email, experience } from "~config";
 import { projectId, selected } from "~config/projects";
 import portrait from "~/assets/onur-onel.jpeg";
 
@@ -81,8 +81,9 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
         and guardrails that keep AI systems reliable.
       </p>
     </div>
-    <div class="not-prose mt-6 mb-16 flex flex-wrap gap-3">
+    <div class="not-prose mt-6 mb-16 flex flex-wrap gap-2 min-[360px]:gap-3">
       {config.social.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
+      <Button href={`mailto:${email}`} icon="mdi:email-outline" variant="outline">Email</Button>
     </div>
 
     <Heading id="projects" all={{ href: "/projects/", label: "See all projects" }}>Projects</Heading>
