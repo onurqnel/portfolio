@@ -2,6 +2,7 @@
 @plugin '@tailwindcss/typography';
 @config '../../typography.ts';
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant sidebar-open (&:where([data-sidebar='open'] *));
 
 /* The type scale, widths and prose styles are the ones of the Protocol template. */
 @theme {

@@ -3,11 +3,6 @@ import { Icon } from "astro-icon/components";
 import Tag from "./Tag.astro";
 import { getNavigation } from "~config/navigation";
 
-interface Props {
-  sidebar: boolean;
-}
-
-const { sidebar } = Astro.props;
 const items = await getNavigation();
 const path = Astro.url.pathname;
 const row =
@@ -21,17 +16,12 @@ const guide = "border-l border-zinc-900/10 dark:border-white/10";
 const chevron = "size-4 flex-none text-zinc-400 transition-transform duration-150 motion-reduce:transition-none dark:text-zinc-500";
 ---
 
-{/* A tree of files, as in Obsidian. A drawer on small screens. On wide screens it is the sidebar, or not shown. */}
+{/* A tree of files, as in Obsidian. A drawer on small screens. On wide screens it is in the sidebar. */}
 <nav
   id="navigation"
   popover
   aria-label="Main"
-  class:list={[
-    "fixed top-14 right-auto bottom-0 left-0 h-auto max-h-none w-64 max-w-[80vw] overflow-y-auto overscroll-contain bg-zinc-50 px-2 py-3 shadow-lg ring-1 shadow-zinc-900/10 ring-zinc-900/7.5 backdrop:top-14 backdrop:bg-zinc-400/20 backdrop:backdrop-blur-xs motion-safe:max-lg:-translate-x-full motion-safe:max-lg:transition-[translate,display,overlay] motion-safe:max-lg:transition-discrete motion-safe:max-lg:duration-300 motion-safe:max-lg:ease-in-out motion-safe:max-lg:open:translate-x-0 motion-safe:max-lg:starting:open:-translate-x-full dark:bg-zinc-900 dark:ring-zinc-800 dark:backdrop:bg-black/40",
-    sidebar
-      ? "lg:static lg:mt-6 lg:block lg:w-auto lg:max-w-none lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0 dark:lg:bg-transparent"
-      : "lg:hidden",
-  ]}
+  class="fixed top-14 right-auto bottom-0 left-0 h-auto max-h-none w-64 max-w-[80vw] overflow-y-auto overscroll-contain bg-zinc-50 px-2 py-3 shadow-lg ring-1 shadow-zinc-900/10 ring-zinc-900/7.5 backdrop:top-14 backdrop:bg-zinc-400/20 backdrop:backdrop-blur-xs motion-safe:max-lg:-translate-x-full motion-safe:max-lg:transition-[translate,display,overlay] motion-safe:max-lg:transition-discrete motion-safe:max-lg:duration-300 motion-safe:max-lg:ease-in-out motion-safe:max-lg:open:translate-x-0 motion-safe:max-lg:starting:open:-translate-x-full dark:bg-zinc-900 dark:ring-zinc-800 dark:backdrop:bg-black/40 lg:static lg:mt-6 lg:block lg:w-auto lg:max-w-none lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0 dark:lg:bg-transparent"
 >
   <ul class="space-y-1">
     {

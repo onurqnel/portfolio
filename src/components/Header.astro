@@ -2,15 +2,10 @@
 import Button from "./Button.astro";
 import Logo from "./Logo.astro";
 import SearchButton from "./SearchButton.astro";
+import SidebarToggle from "./SidebarToggle.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { email } from "~config";
 
-interface Props {
-  /** The logo is in the sidebar on wide screens. Without one it is in this bar. */
-  sidebar: boolean;
-}
-
-const { sidebar } = Astro.props;
 const path = Astro.url.pathname;
 const links = [
   { name: "Home", href: "/", current: path === "/" },
@@ -20,16 +15,14 @@ const links = [
 ---
 
 <div
-  class:list={[
-    "header-fade fixed inset-x-0 top-0 z-50 h-14 bg-white/90 px-4 backdrop-blur-xs transition sm:px-6 lg:z-30 lg:px-8 dark:bg-zinc-900/80 dark:backdrop-blur-sm",
-    sidebar && "lg:left-64",
-  ]}
+  class="header-fade fixed inset-x-0 top-0 z-50 h-14 bg-white/90 px-4 backdrop-blur-xs motion-safe:transition-[left] motion-safe:duration-300 sm:px-6 lg:z-30 lg:px-8 lg:sidebar-open:left-64 dark:bg-zinc-900/80 dark:backdrop-blur-sm"
 >
   <div class="absolute inset-x-0 top-full h-px bg-zinc-900/7.5 dark:bg-white/7.5"></div>
   {/* As wide as the page below it, so both have the same edges. */}
   <div class="mx-auto flex h-full items-center justify-between gap-12 lg:max-w-5xl">
-    {sidebar && <SearchButton wide />}
-    <div class:list={["flex items-center gap-5", sidebar && "lg:hidden"]}>
+    {/* With an open sidebar the logo is in there. */}
+    <div class="flex items-center gap-5 lg:sidebar-open:hidden">
+      <SidebarToggle action="open" />
       <button
         type="button"
         popovertarget="navigation"
@@ -45,7 +38,7 @@ const links = [
       {/* Phones reach the home page from the menu. */}
       <div class="hidden sm:flex"><Logo /></div>
     </div>
-    {!sidebar && <SearchButton wide />}
+    <SearchButton wide />
     <div class="flex items-center gap-5">
       <nav class="hidden md:block" aria-label="Pages">
         <ul class="flex items-center gap-8">

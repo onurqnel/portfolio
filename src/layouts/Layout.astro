@@ -5,24 +5,25 @@ import Header from "~components/Header.astro";
 import Logo from "~components/Logo.astro";
 import Navigation from "~components/Navigation.astro";
 import SearchDialog from "~components/SearchDialog.astro";
+import SidebarToggle from "~components/SidebarToggle.astro";
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
-  /** Without it the menu is only the drawer on small screens. */
-  sidebar?: boolean;
+  /** How the sidebar starts on wide screens, until the reader changes it. */
+  sidebar?: "open" | "closed";
   /** Centres the page and makes it one text column wide. */
   narrow?: boolean;
 }
 
-const { title, description, noindex, sidebar = true, narrow } = Astro.props;
+const { title, description, noindex, sidebar = "open", narrow } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const image = new URL("/og.png", Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" class="h-full">
+<html lang="en" class="h-full" data-sidebar={sidebar} data-sidebar-key={`sidebar-${sidebar}-first`}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,7 +48,21 @@ const image = new URL("/og.png", Astro.site);
     <slot name="head" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Runs before the first paint, so the wrong theme never shows. -->
+    <!-- Run before the first paint, so the wrong theme or sidebar never shows. -->
+    <script is:inline>
+      {
+        // Pages that start closed remember their own choice, apart from the others.
+        const { dataset } = document.documentElement;
+        const applySidebar = () => {
+          try {
+            const saved = localStorage.getItem(dataset.sidebarKey);
+            if (saved === "open" || saved === "closed") dataset.sidebar = saved;
+          } catch {}
+        };
+        applySidebar();
+        addEventListener("pageshow", (event) => event.persisted && applySidebar());
+      }
+    </script>
     <script is:inline>
       {
         const system = matchMedia("(prefers-color-scheme: dark)");
@@ -78,18 +93,19 @@ const image = new URL("/og.png", Astro.site);
       >Skip to content</a
     >
     <div class="w-full">
-      <div class:list={["h-full", sidebar && "lg:ml-64", narrow && "narrow"]}>
-        <header class:list={["contents", sidebar && "lg:pointer-events-none lg:fixed lg:inset-0 lg:z-40 lg:flex"]}>
+      <div class:list={["h-full motion-safe:transition-[margin] motion-safe:duration-300 lg:sidebar-open:ml-64", narrow && "narrow"]}>
+        <header class="contents">
+          <Header />
+          {/* On small screens only the menu in it is used, as a drawer. It is visible as soon as it
+              opens, so the focus can move into it, but it only hides once it has slid away. */}
           <div
-            class:list={[
-              "contents",
-              sidebar &&
-                "lg:pointer-events-auto lg:block lg:w-64 lg:overflow-y-auto lg:border-r lg:border-zinc-900/10 lg:bg-zinc-50 lg:px-2 lg:pt-4 lg:pb-8 lg:dark:border-white/10 lg:dark:bg-zinc-900",
-            ]}
+            class="contents motion-safe:transition-[translate,visibility] motion-safe:duration-300 lg:invisible lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:block lg:w-64 lg:-translate-x-full lg:overflow-y-auto lg:border-r lg:border-zinc-900/10 lg:bg-zinc-50 lg:px-2 lg:pt-4 lg:pb-8 lg:sidebar-open:visible lg:sidebar-open:translate-x-0 motion-safe:lg:sidebar-open:transition-[translate] lg:dark:border-white/10 lg:dark:bg-zinc-900"
           >
-            {sidebar && <div class="hidden px-2 lg:flex"><Logo /></div>}
-            <Header sidebar={sidebar} />
-            <Navigation sidebar={sidebar} />
+            <div class="hidden items-center justify-between px-2 lg:flex">
+              <Logo />
+              <SidebarToggle action="close" />
+            </div>
+            <Navigation />
           </div>
         </header>
         <div class="relative flex h-full flex-col px-4 pt-14 sm:px-6 lg:px-8">
