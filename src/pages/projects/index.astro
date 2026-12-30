@@ -1,5 +1,6 @@
 ---
 import Layout from "~layouts/Layout.astro";
+import HeroPattern from "~components/HeroPattern.astro";
 import Prose from "~components/Prose.astro";
 import ProjectRow from "~components/ProjectRow.astro";
 import { projects } from "~config/projects";
@@ -9,6 +10,7 @@ import { projects } from "~config/projects";
   title="Projects | Onur Onel"
   description="Projects by Onur Onel: a mixing studio portal, a stock rule checker, a lead qualification pipeline, a coding agent, and more, each with its result and source code."
 >
+  <HeroPattern />
   <Prose>
     <h1>Projects</h1>
     <p class="lead">What I have built, what each one does, and where to find the code.</p>
