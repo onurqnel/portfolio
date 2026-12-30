@@ -1,4 +1,5 @@
 ---
+import Button from "./Button.astro";
 import Tag from "./Tag.astro";
 
 interface Props {
@@ -6,9 +7,11 @@ interface Props {
   /** The line above the title, such as LIVE · tradedss.com. */
   tag?: string;
   label?: string;
+  /** The page with everything in this section. Its link is at the end of the title line. */
+  all?: { href: string; label: string };
 }
 
-const { id, tag, label } = Astro.props;
+const { id, tag, label, all } = Astro.props;
 ---
 
 {
@@ -20,4 +23,14 @@ const { id, tag, label } = Astro.props;
     </div>
   )
 }
-<h2 id={id} class:list={tag && "mt-2 scroll-mt-32"}><a class="anchor" href={`#${id}`}><slot /></a></h2>
+{/* The link is taken out of the flow, so the space around the title stays the same. */}
+<div class="relative">
+  <h2 id={id} class:list={tag && "mt-2 scroll-mt-32"}><a class="anchor" href={`#${id}`}><slot /></a></h2>
+  {
+    all && (
+      <div class="not-prose absolute inset-y-0 right-0 flex items-center">
+        <Button href={all.href} variant="text" arrow="right" class="py-2" aria-label={all.label}>See all</Button>
+      </div>
+    )
+  }
+</div>
