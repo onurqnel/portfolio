@@ -86,7 +86,7 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
       {config.social.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
     </div>
 
-    <Heading id="projects">Projects</Heading>
+    <Heading id="projects" all={{ href: "/projects/", label: "See all projects" }}>Projects</Heading>
     <div class={`${grid} gap-y-12`}>
       {
         selected.map((project) => (
@@ -117,9 +117,8 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
         ))
       }
     </div>
-    <div class="not-prose mt-10"><Button href="/projects/" variant="text" arrow="right">See all projects</Button></div>
 
-    <Heading id="notes">Notes</Heading>
+    <Heading id="notes" all={{ href: "/posts/", label: "See all notes" }}>Notes</Heading>
     <div class="mt-4 border-t border-zinc-900/5 pt-10 dark:border-white/5"><NoteCards /></div>
 
     <Heading id="experience">Experience</Heading>
