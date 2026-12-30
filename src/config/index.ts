@@ -54,8 +54,9 @@ export const experience: Experience[] = [
     },
     {
         organisation: 'Lab2Life',
+        via: 'via uOttawa',
         location: 'Ottawa',
-        role: 'Web Developer',
+        role: 'Software Engineer',
         dates: 'Sep – Dec 2025',
         logo: lab2life,
     },
