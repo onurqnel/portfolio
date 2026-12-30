@@ -56,7 +56,13 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
   <HeroPattern />
   <Prose>
     <div class="grid grid-cols-[1fr_auto] items-center gap-6 sm:items-start sm:gap-x-12 sm:gap-y-4">
-      <h1 class="my-0!">Onur Onel</h1>
+      <div>
+        <h1 class="mt-0!">Onur Onel</h1>
+        <p class="lead mt-0 mb-0! font-medium text-zinc-900 dark:text-white">
+          Software Engineer,<br />
+          AI Enthusiast
+        </p>
+      </div>
       <Image
         src={portrait}
         alt="Onur Onel smiling, wearing a dark knitted sweater"
@@ -76,6 +82,12 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
     <div class="not-prose mt-6 mb-16 flex flex-wrap gap-2 min-[360px]:gap-3">
       {config.social.map(({ name, icon, url }) => <Button href={url} icon={icon} variant="outline">{name}</Button>)}
       <Button href={`mailto:${email}`} icon="mdi:email-outline" variant="outline">Email</Button>
+    </div>
+
+    <Heading id="experience">Experience</Heading>
+    <div class="not-prose mt-4 grid grid-cols-1 gap-8 border-t border-zinc-900/5 pt-10 lg:grid-cols-2 dark:border-white/5">
+      <ExperienceCard />
+      <TechnologiesCard />
     </div>
 
     <Heading id="projects" all={{ href: "/projects/", label: "See all projects" }}>Projects</Heading>
@@ -112,12 +124,6 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
 
     <Heading id="notes" all={{ href: "/posts/", label: "See all notes" }}>Notes</Heading>
     <div class="mt-4 border-t border-zinc-900/5 pt-10 dark:border-white/5"><NoteCards /></div>
-
-    <Heading id="experience">Experience</Heading>
-    <div class="not-prose mt-4 grid grid-cols-1 gap-8 border-t border-zinc-900/5 pt-10 lg:grid-cols-2 dark:border-white/5">
-      <ExperienceCard />
-      <TechnologiesCard />
-    </div>
 
     <Heading id="recommendations">Recommendations</Heading>
     <div class="mt-4 border-t border-zinc-900/5 pt-10 dark:border-white/5"><RecommendationCards /></div>
