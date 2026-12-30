@@ -7,7 +7,7 @@ import Heading from "~components/Heading.astro";
 import HeroPattern from "~components/HeroPattern.astro";
 import NoteCards from "~components/NoteCards.astro";
 import Prose from "~components/Prose.astro";
-import { config, email, experience } from "~config";
+import { config, experience } from "~config";
 import { projectId, selected } from "~config/projects";
 import portrait from "~/assets/onur-onel.jpeg";
 
@@ -15,7 +15,6 @@ import portrait from "~/assets/onur-onel.jpeg";
 const sections = [
   { id: "notes", title: "Notes" },
   { id: "experience", title: "Experience" },
-  { id: "contact", title: "Contact" },
 ];
 // Tells search engines the name of the site and who it is about.
 const structuredData = {
@@ -148,12 +147,6 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
           </div>
         ))
       }
-    </div>
-
-    <Heading id="contact">Contact</Heading>
-    <div class="mt-4 flex flex-wrap items-center gap-4">
-      <p class="lead my-0!">Let's get in touch!</p>
-      <div class="not-prose flex"><Button href={`mailto:${email}`} icon="mdi:email-outline">{email}</Button></div>
     </div>
   </Prose>
 </Layout>

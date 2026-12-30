@@ -1,6 +1,5 @@
 ---
 import { Icon } from "astro-icon/components";
-import Button from "./Button.astro";
 import Tag from "./Tag.astro";
 import { getNavigation, type Section } from "~config/navigation";
 
@@ -89,9 +88,6 @@ const chevron = "size-4 flex-none text-zinc-400 transition-transform duration-15
         </li>
       ))
     }
-    <li class="px-1 pt-4 min-[416px]:hidden">
-      <Button href="/#contact" class="w-full">Contact</Button>
-    </li>
   </ul>
 </nav>
 
