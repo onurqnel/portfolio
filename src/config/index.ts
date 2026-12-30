@@ -35,7 +35,9 @@ export const newsletter: string = '';
 
 export interface Experience {
     organisation: string;
-    type: string;
+    /** Who arranged the work, such as via Riipen. */
+    via?: string;
+    location: string;
     role: string;
     dates: string;
     logo: ImageMetadata;
@@ -44,14 +46,15 @@ export interface Experience {
 export const experience: Experience[] = [
     {
         organisation: 'NOVA Spatial',
-        type: 'Contract via Riipen',
+        via: 'via Riipen',
+        location: 'Vancouver',
         role: 'Software Engineer',
         dates: 'Jan – Aug 2026',
         logo: nova,
     },
     {
-        organisation: 'uOttawa Lab2Life',
-        type: 'Volunteer',
+        organisation: 'Lab2Life',
+        location: 'Ottawa',
         role: 'Web Developer',
         dates: 'Sep – Dec 2025',
         logo: lab2life,
