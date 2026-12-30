@@ -4,6 +4,7 @@ import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import Layout from "~layouts/Layout.astro";
 import Prose from "~components/Prose.astro";
+import { getSections } from "~config/navigation";
 
 export const getStaticPaths = (async () => {
   const postEntries = await getCollection("posts");
@@ -17,16 +18,13 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { entry } = Astro.props;
-const { Content, headings } = await entry.render();
-const sections = headings
-  .filter(({ depth }) => depth === 2)
-  .map(({ slug, text }) => ({ id: slug, title: text.trim() }));
+const { Content } = await entry.render();
+const sections = await getSections(entry);
 ---
 
 <Layout
   title={`${entry.data.title} Notes | Onur Onel`}
   description={`${entry.data.title} course notes by Onur Onel, covering ${sections.slice(0, 3).map(({ title }) => title.toLowerCase()).join(", ")} and more.`}
-  sections={sections}
   narrow
 >
   <Prose>

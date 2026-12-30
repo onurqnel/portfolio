@@ -1,15 +1,13 @@
 ---
 import { Icon } from "astro-icon/components";
 import Tag from "./Tag.astro";
-import { getNavigation, type Section } from "~config/navigation";
+import { getNavigation } from "~config/navigation";
 
 interface Props {
-  /** The sections of the open page. They are listed below its link. */
-  sections: Section[];
   sidebar: boolean;
 }
 
-const { sections, sidebar } = Astro.props;
+const { sidebar } = Astro.props;
 const items = await getNavigation();
 const path = Astro.url.pathname;
 const row =
@@ -45,40 +43,40 @@ const chevron = "size-4 flex-none text-zinc-400 transition-transform duration-15
               {item.title}
             </summary>
             <ul class={`${guide} ml-[0.71875rem] pl-1`}>
-              {item.links.map(({ title, href, tag }) => {
+              {item.links.map(({ title, href, tag, sections }) => {
                 const open = href === path;
                 const [parent, id] = href.split("#");
-                const here = id && parent === path;
-                const nested = open && sections.length > 0;
+                const list = `sections-of-${href.split("/").at(-2)}`;
                 return (
                   <li class="relative">
                     <a
                       href={href}
                       aria-current={open ? "page" : undefined}
-                      data-section={here ? id : undefined}
+                      data-section={parent === path ? id : undefined}
                       title={id && title}
                       class:list={[row, "pl-5", id ? section : page]}
                     >
                       <span class="truncate">{title}</span>
                       {tag && <Tag small color="zinc">{tag}</Tag>}
                     </a>
-                    {nested && (
+                    {sections && (
                       <>
+                        {/* The space around the arrow is for fingers. */}
                         <button
                           type="button"
                           aria-label={`Sections of ${title}`}
-                          aria-expanded="true"
-                          aria-controls="page-sections"
-                          class="group/toggle absolute top-0 left-0 flex h-7 w-5 cursor-pointer items-center justify-center rounded-md pointer-coarse:h-9"
+                          aria-expanded={String(open) as "true" | "false"}
+                          aria-controls={list}
+                          class="group/toggle absolute top-0 left-0 flex h-7 w-5 cursor-pointer items-center justify-center rounded-md after:absolute after:inset-y-0 after:-right-1 after:-left-4 pointer-coarse:h-9 pointer-fine:after:hidden"
                         >
                           <Icon name="mdi:chevron-right" class={`${chevron} group-aria-expanded/toggle:rotate-90`} />
                         </button>
-                        <ul id="page-sections" class={`${guide} ml-2.5 pl-1`}>
-                          {sections.map(({ id, title }) => (
+                        <ul id={list} hidden={!open} class={`${guide} ml-2.5 pl-1`}>
+                          {sections.map(({ title, href }) => (
                             <li>
                               <a
-                                href={`#${id}`}
-                                data-section={id}
+                                href={href}
+                                data-section={open ? href.split("#")[1] : undefined}
                                 title={title}
                                 class={`${row} ${section} pl-2.5`}
                               >
@@ -108,16 +106,16 @@ const chevron = "size-4 flex-none text-zinc-400 transition-transform duration-15
 
 <script>
   const nav = document.querySelector<HTMLElement>("#navigation")!;
-  const toggle = nav.querySelector<HTMLElement>("[aria-controls='page-sections']");
 
   nav.addEventListener("click", (event) => {
     const target = event.target as Element;
     // A section link stays on the page, so the drawer has to be closed by hand.
     if (target.closest("a") && nav.matches(":popover-open")) nav.hidePopover();
-    if (toggle?.contains(target)) {
+    const toggle = target.closest("[aria-controls]");
+    if (toggle) {
       const open = toggle.getAttribute("aria-expanded") !== "true";
       toggle.setAttribute("aria-expanded", String(open));
-      document.getElementById("page-sections")!.hidden = !open;
+      document.getElementById(toggle.getAttribute("aria-controls")!)!.hidden = !open;
     }
   });
 
