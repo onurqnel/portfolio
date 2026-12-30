@@ -6,10 +6,10 @@ import Button from "~components/Button.astro";
 import Heading from "~components/Heading.astro";
 import HeroPattern from "~components/HeroPattern.astro";
 import ExperienceCard from "~components/ExperienceCard.astro";
-import NewsletterCard from "~components/NewsletterCard.astro";
 import NoteCards from "~components/NoteCards.astro";
 import Prose from "~components/Prose.astro";
 import RecommendationCards from "~components/RecommendationCards.astro";
+import TechnologiesCard from "~components/TechnologiesCard.astro";
 import { config, email } from "~config";
 import { projectId, selected } from "~config/projects";
 import portrait from "~/assets/onur-onel.jpeg";
@@ -115,7 +115,7 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
 
     <div class="not-prose mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
       <ExperienceCard />
-      <NewsletterCard />
+      <TechnologiesCard />
     </div>
 
     <Heading id="recommendations">Recommendations</Heading>

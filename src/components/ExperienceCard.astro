@@ -5,7 +5,8 @@ import { experience } from "~config";
 ---
 
 <Card id="experience" icon="mdi:briefcase-outline" title="Experience">
-  <ul class="mt-6 space-y-6">
+  {/* Spread out, because the card beside it can be taller. */}
+  <ul class="mt-6 flex flex-auto flex-col justify-evenly gap-6">
     {
       experience.map(({ organisation, via, location, role, dates, logo }) => (
         <li class="flex items-center gap-3">

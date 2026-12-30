@@ -1,0 +1,18 @@
+---
+import { Icon } from "astro-icon/components";
+import Card from "./Card.astro";
+import { technologies } from "~config";
+---
+
+<Card id="technologies" icon="mdi:code-tags" title="Technologies">
+  <ul class="mt-6 flex flex-wrap gap-2">
+    {
+      technologies.map(({ name, icon, color = "text-zinc-600 dark:text-zinc-300" }) => (
+        <li class="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-xs text-zinc-700 ring-1 ring-zinc-900/10 ring-inset dark:bg-white/5 dark:text-zinc-300 dark:ring-white/10">
+          <Icon name={icon} class:list={["size-4 flex-none", color]} aria-hidden="true" />
+          {name}
+        </li>
+      ))
+    }
+  </ul>
+</Card>

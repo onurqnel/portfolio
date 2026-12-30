@@ -34,9 +34,6 @@ export const config: Config = {
 
 export const email = 'oonel101@uottawa.ca';
 
-/** The Buttondown username. While this is empty the newsletter card says that sign-up is not open. */
-export const newsletter: string = '';
-
 export interface Experience {
     organisation: string;
     /** Who arranged the work, such as via Riipen. */
@@ -64,6 +61,31 @@ export const experience: Experience[] = [
         dates: 'Sep – Dec 2025',
         logo: lab2life,
     },
+];
+
+// The icons in `logos:` have their own colours, and the others take the text
+// colour. Ideas without a logo, such as RAG, use a plain `mdi:` icon. `color` is
+// for a logo that is too dark to see in dark mode.
+export const technologies: { name: string; icon: string; color?: string }[] = [
+    { name: 'Python', icon: 'logos:python' },
+    { name: 'TypeScript', icon: 'logos:typescript-icon' },
+    { name: 'Java', icon: 'logos:java' },
+    { name: 'SQL', icon: 'mdi:database-outline' },
+    { name: 'React', icon: 'logos:react' },
+    { name: 'Next.js', icon: 'logos:nextjs-icon', color: 'dark:invert' },
+    { name: 'FastAPI', icon: 'logos:fastapi-icon' },
+    { name: 'LangChain', icon: 'logos:langchain-icon', color: 'dark:fill-white' },
+    { name: 'LangGraph', icon: 'langgraph' },
+    { name: 'MCP', icon: 'mcp' },
+    { name: 'RAG', icon: 'mdi:text-search' },
+    { name: 'Evals', icon: 'mdi:clipboard-check-outline' },
+    { name: 'n8n', icon: 'logos:n8n-icon' },
+    { name: 'PostgreSQL', icon: 'logos:postgresql' },
+    { name: 'Supabase', icon: 'logos:supabase-icon' },
+    { name: 'Docker', icon: 'logos:docker-icon' },
+    { name: 'Kubernetes', icon: 'logos:kubernetes' },
+    { name: 'Linux', icon: 'logos:linux-tux' },
+    { name: 'CI/CD', icon: 'mdi:infinity' },
 ];
 
 export interface Recommendation {
