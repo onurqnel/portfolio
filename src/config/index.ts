@@ -77,7 +77,7 @@ export interface Recommendation {
 export const recommendations: Recommendation[] = [
     {
         name: 'Mike Southworth',
-        title: 'Collide Entertainment Inc',
+        title: 'CEO at Collide Entertainment Inc',
         relation: 'Managed Onur directly',
         date: 'May 2026',
         quote: 'Onur helped us build out a new website and portal. His attention to detail, ability to self direct, and overall speed of work are very impressive. Would highly recommend him for any project.',
@@ -85,7 +85,7 @@ export const recommendations: Recommendation[] = [
     },
     {
         name: 'Deniz Ozkaymak',
-        title: 'Mechanical Engineering Technologist',
+        title: 'Front End Lab Specialist at Tech Insights',
         relation: 'Worked with Onur on the same team',
         date: 'Feb 2026',
         quote: 'I had the pleasure of working with Onur on a project where he handled the software development. He is highly skilled, solution-oriented, and reliable. His technical expertise and dedication significantly contributed to the success of the project.',
