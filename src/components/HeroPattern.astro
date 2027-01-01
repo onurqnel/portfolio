@@ -1,26 +1,22 @@
 ---
-import GridPattern from "./GridPattern.astro";
+import { Image } from "astro:assets";
+import dark from "~/assets/hero-dark.png";
+import light from "~/assets/hero-light.png";
+
+const patterns = [
+  { src: light, class: "dark:hidden" },
+  { src: dark, class: "hidden dark:block" },
+];
 ---
 
+{/* Pictures, because Firefox drew the live masks, blend and blur again on every frame of a scroll.
+    To change the pattern, edit the live version in b135efc and take a screenshot of it in each theme at 2x.
+    PNG, because Astro drops the 2x size when the source already has the output format. */}
 <div class="absolute inset-0 -z-10 mx-0 max-w-none overflow-hidden">
-  <div class="absolute top-0 left-1/2 -ml-152 h-100 w-325 dark:mask-[linear-gradient(white,transparent)]">
-    <div
-      class="absolute inset-0 bg-linear-to-r from-[#36b49f] to-[#DBFF75] mask-[radial-gradient(farthest-side_at_top,white,transparent)] opacity-40 dark:from-[#36b49f]/30 dark:to-[#DBFF75]/30 dark:opacity-100"
-    >
-      <GridPattern
-        id="hero-pattern"
-        x={-12}
-        y={4}
-        squares={[[4, 3], [2, 1], [7, 3], [10, 6]]}
-        class="absolute inset-x-0 inset-y-[-50%] h-[200%] w-full skew-y-[-18deg] fill-black/40 stroke-black/50 mix-blend-overlay dark:fill-white/2.5 dark:stroke-white/5"
-      />
-    </div>
-    <svg
-      viewBox="0 0 1113 440"
-      aria-hidden="true"
-      class="absolute top-0 left-1/2 -ml-76 w-278.25 fill-white blur-[26px] dark:hidden"
-    >
-      <path d="M.016 439.5s-9.5-300 434-300S882.516 20 882.516 20V0h230.004v439.5H.016Z"></path>
-    </svg>
-  </div>
+  {/* Lazy, so the picture of the other theme is not downloaded. */}
+  {
+    patterns.map(({ src, class: theme }) => (
+      <Image src={src} alt="" width={1300} densities={[1, 2]} quality={100} loading="lazy" class={`absolute top-0 left-1/2 -ml-152 h-100 w-325 max-w-none ${theme}`} />
+    ))
+  }
 </div>
