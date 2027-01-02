@@ -25,9 +25,10 @@ const colors = [
     href={`${github}?tab=overview&from=${year}-12-01&to=${year}-12-31`}
     class="mt-4 text-xs text-zinc-500 outline-hidden before:absolute before:inset-0 before:rounded-2xl before:ring-1 before:ring-transparent before:transition before:duration-300 before:ring-inset group-hover:before:ring-emerald-500/60 focus-visible:before:ring-2 focus-visible:before:ring-emerald-500 dark:text-zinc-400 dark:group-hover:before:ring-emerald-400/60"
   >
-    <p class="text-sm text-zinc-600 dark:text-zinc-400">{total.toLocaleString("en-US")} contributions in {year}</p>
+    {/* In the top right corner, except on a screen too narrow for it to fit next to the title. */}
+    <p class="mb-4 text-xs/6 text-zinc-600 min-[22.5rem]:absolute min-[22.5rem]:top-6 min-[22.5rem]:right-6 sm:text-sm/6 dark:text-zinc-400">{total.toLocaleString("en-US")} contributions in {year}</p>
     {/* Right to left only here, so a narrow screen starts at December. */}
-    <div dir="rtl" class="relative mt-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
+    <div dir="rtl" class="relative overflow-x-auto pb-2 [scrollbar-width:thin]">
       <div
         dir="ltr"
         role="img"
