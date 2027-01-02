@@ -1,0 +1,55 @@
+---
+import Card from "./Card.astro";
+import { contributions, github } from "~config";
+
+const { year, total, levels } = contributions;
+const months = Array.from({ length: 12 }, (_, month) => new Date(Date.UTC(year, month)));
+const firstWeekday = months[0].getUTCDay();
+// A column for each week and a row for each day, after the names of the days and months.
+const column = (day: number) => Math.floor((firstWeekday + day) / 7) + 2;
+const row = (day: number) => ((firstWeekday + day) % 7) + 2;
+const weeks = column(levels.length - 1) - 1;
+const dayOfYear = (date: Date) => (date.getTime() - months[0].getTime()) / 86_400_000;
+const colors = [
+  "bg-zinc-900/5 dark:bg-white/5",
+  "bg-emerald-200 dark:bg-emerald-900",
+  "bg-emerald-400 dark:bg-emerald-700",
+  "bg-emerald-600 dark:bg-emerald-500",
+  "bg-emerald-800 dark:bg-emerald-300",
+];
+---
+
+<Card id="github" icon="mdi:github" title="GitHub" pattern={2}>
+  {/* Makes the whole card the link. The calendar is in the link too, so a finger can still scroll it. */}
+  <a
+    href={`${github}?tab=overview&from=${year}-12-01&to=${year}-12-31`}
+    class="mt-4 text-xs text-zinc-500 outline-hidden before:absolute before:inset-0 before:rounded-2xl before:ring-1 before:ring-transparent before:transition before:duration-300 before:ring-inset group-hover:before:ring-emerald-500/60 focus-visible:before:ring-2 focus-visible:before:ring-emerald-500 dark:text-zinc-400 dark:group-hover:before:ring-emerald-400/60"
+  >
+    <p class="text-sm text-zinc-600 dark:text-zinc-400">{total.toLocaleString("en-US")} contributions in {year}</p>
+    {/* Right to left only here, so a narrow screen starts at December. */}
+    <div dir="rtl" class="relative mt-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
+      <div
+        dir="ltr"
+        role="img"
+        aria-label={`Calendar of the contributions on each day of ${year}`}
+        class="grid min-w-max gap-0.75 leading-none lg:gap-1"
+        style={`grid-template-columns: auto repeat(${weeks}, minmax(0.75rem, 1fr))`}
+      >
+        {
+          months.map((date) => (
+            <span class="w-0 pb-1 whitespace-nowrap" style={`grid-area: 1 / ${column(dayOfYear(date))}`}>
+              {date.toLocaleString("en-US", { month: "short", timeZone: "UTC" })}
+            </span>
+          ))
+        }
+        {["Mon", "Wed", "Fri"].map((name, i) => <span class="self-center pr-1.5" style={`grid-area: ${i * 2 + 3} / 1`}>{name}</span>)}
+        {[...levels].map((level, day) => <span class={`aspect-square rounded-[3px] ${colors[Number(level)]}`} style={`grid-area: ${row(day)} / ${column(day)}`} />)}
+      </div>
+    </div>
+    <p aria-hidden="true" class="mt-2 flex items-center justify-end gap-1">
+      <span class="mr-1">Less</span>
+      {colors.map((color) => <span class={`size-3 rounded-[3px] ${color}`} />)}
+      <span class="ml-1">More</span>
+    </p>
+  </a>
+</Card>

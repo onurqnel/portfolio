@@ -15,6 +15,7 @@ export const ConfigSchema = z.object({
 
 export type Config = z.infer<typeof ConfigSchema>;
 
+export const github = 'https://github.com/onurqnel';
 export const linkedin = 'https://www.linkedin.com/in/onuronel13/';
 
 export const config: Config = {
@@ -22,7 +23,7 @@ export const config: Config = {
         {
             name: 'GitHub',
             icon: 'mdi:github',
-            url: 'https://github.com/onurqnel'
+            url: github
         },
         {
             name: 'LinkedIn',
@@ -87,6 +88,17 @@ export const technologies: { name: string; icon: string; color?: string }[] = [
     { name: 'Linux', icon: 'logos:linux-tux' },
     { name: 'CI/CD', icon: 'mdi:infinity' },
 ];
+
+// The year on GitHub, private work included. `levels` has one digit for each day
+// from 1 January: 0 for no contributions, up to 4 for the busiest days. To show
+// another year, take both from this query, where NONE is 0 and FOURTH_QUARTILE is 4:
+// gh api graphql -f query='{ viewer { contributionsCollection(from: "2026-01-01T00:00:00Z", to: "2026-12-31T23:59:59Z") {
+//   contributionCalendar { totalContributions weeks { contributionDays { contributionLevel } } } } } }'
+export const contributions = {
+    year: 2026,
+    total: 2101,
+    levels: '00000000000000000000000000000000000010000000000203100020043301000000000430100000000200200200110001200000213120110222020000000000000000000000100000011001000000000000010000000032400000303000100002110000000032220022201000000100000010000000100000000000011111032211000010111000121100101221111231312120000000010010010004000110100011011101111412123112100110100004024100231',
+};
 
 export interface Recommendation {
     name: string;

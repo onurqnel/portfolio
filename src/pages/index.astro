@@ -5,6 +5,7 @@ import Layout from "~layouts/Layout.astro";
 import Button from "~components/Button.astro";
 import Heading from "~components/Heading.astro";
 import HeroPattern from "~components/HeroPattern.astro";
+import ContributionsCard from "~components/ContributionsCard.astro";
 import ExperienceCard from "~components/ExperienceCard.astro";
 import NoteCards from "~components/NoteCards.astro";
 import Prose from "~components/Prose.astro";
@@ -85,6 +86,7 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
     <div class="not-prose mt-4 grid grid-cols-1 gap-8 border-t border-zinc-900/5 pt-10 lg:grid-cols-2 dark:border-white/5">
       <ExperienceCard />
       <TechnologiesCard />
+      <div class="lg:col-span-2"><ContributionsCard /></div>
     </div>
 
     <Heading id="projects" all={{ href: "/projects/", label: "See all projects" }}>Projects</Heading>
