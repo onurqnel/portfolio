@@ -25,13 +25,13 @@ const title =
       <nav class="flex" aria-label="Previous and next page">
         {previous && (
           <div class="flex flex-col items-start gap-3">
-            <Button href={previous.href} variant="secondary" arrow="left" aria-label={`Previous: ${previous.title}`}>Previous</Button>
+            <Button href={previous.href} arrow="left" aria-label={`Previous: ${previous.title}`}>Previous</Button>
             <a href={previous.href} tabindex="-1" aria-hidden="true" class={title}>{previous.title}</a>
           </div>
         )}
         {next && (
           <div class="ml-auto flex flex-col items-end gap-3">
-            <Button href={next.href} variant="secondary" arrow="right" aria-label={`Next: ${next.title}`}>Next</Button>
+            <Button href={next.href} arrow="right" aria-label={`Next: ${next.title}`}>Next</Button>
             <a href={next.href} tabindex="-1" aria-hidden="true" class={title}>{next.title}</a>
           </div>
         )}
