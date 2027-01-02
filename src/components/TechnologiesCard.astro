@@ -16,7 +16,7 @@ const copies = [0, 1, 2, 3];
         They go away on hover, because the light would show them as blocks. */}
     {
       ["left-0 bg-linear-to-r", "right-0 bg-linear-to-l"].map((side) => (
-        <div class={`pointer-events-none absolute inset-y-0 z-1 w-1/10 from-zinc-50 transition duration-300 group-hover:opacity-0 motion-reduce:hidden dark:from-[color-mix(in_srgb,white_2.5%,var(--color-zinc-900))] ${side}`} />
+        <div class={`pointer-events-none absolute inset-y-0 z-1 w-1/10 from-zinc-50 transition-opacity duration-300 group-hover:opacity-0 motion-reduce:hidden dark:from-[color-mix(in_srgb,white_2.5%,var(--color-zinc-900))] ${side}`} />
       ))
     }
     {
