@@ -50,11 +50,10 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
   title="Onur Onel | Software Engineer"
   description="Onur Onel, Software Engineer. I build and deploy full-stack software, AI agents, and RAG systems, with evaluations and guardrails that keep AI reliable."
   sidebar="closed"
-  narrow
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <HeroPattern />
-  <Prose>
+  <Prose wide>
     <div class="grid grid-cols-[1fr_auto] items-center gap-6 sm:items-start sm:gap-x-12 sm:gap-y-4">
       <div>
         <h1 class="mt-0!">Onur Onel</h1>
@@ -71,7 +70,7 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
         fetchpriority="high"
         class="m-0! size-24 rounded-full object-cover ring-1 ring-zinc-900/10 sm:row-span-2 sm:size-36 dark:ring-white/10"
       />
-      <p class="col-span-2 my-0! sm:col-span-1">
+      <p class="col-span-2 my-0! max-w-2xl sm:col-span-1">
         I build and deploy full-stack software, AI agents, and RAG systems. I
         take ideas from spec to production in small, tested steps, and I use
         evaluations and guardrails to keep AI systems reliable.
@@ -109,8 +108,8 @@ const detail = "mt-1 text-sm text-zinc-600 dark:text-zinc-400";
                 <Image
                   src={project.image.src}
                   alt={project.image.alt}
-                  widths={[400, 800]}
-                  sizes="(min-width: 1024px) 384px, (min-width: 640px) 45vw, 92vw"
+                  widths={[400, 800, 1024]}
+                  sizes="(min-width: 1024px) 512px, (min-width: 640px) 45vw, 92vw"
                   class="aspect-video w-full object-cover object-left-top text-sm text-zinc-400 transition duration-300 motion-safe:group-hover:scale-103"
                 />
               </div>
