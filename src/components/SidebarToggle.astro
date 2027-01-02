@@ -15,7 +15,7 @@ const { action } = Astro.props;
   aria-controls="navigation"
   class:list={[
     "relative hidden size-8 cursor-pointer items-center justify-center rounded-md transition hover:bg-zinc-900/5 lg:flex dark:hover:bg-white/5",
-    action === "open" && "lg:sidebar-open:hidden",
+    action === "open" && "-ml-1.5 lg:sidebar-open:hidden",
   ]}
 >
   <span class="absolute size-12 pointer-fine:hidden"></span>

@@ -2,7 +2,6 @@
 import "~/styles/global.css";
 import Footer from "~components/Footer.astro";
 import Header from "~components/Header.astro";
-import Logo from "~components/Logo.astro";
 import Navigation from "~components/Navigation.astro";
 import SearchDialog from "~components/SearchDialog.astro";
 import SidebarToggle from "~components/SidebarToggle.astro";
@@ -101,8 +100,7 @@ const image = new URL("/og.png", Astro.site);
           <div
             class="contents motion-safe:transition-[translate,visibility] motion-safe:duration-300 lg:invisible lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:block lg:w-64 lg:-translate-x-full lg:overflow-y-auto lg:border-r lg:border-zinc-900/10 lg:bg-zinc-50 lg:px-2 lg:pt-3 lg:pb-8 lg:sidebar-open:visible lg:sidebar-open:translate-x-0 motion-safe:lg:sidebar-open:transition-[translate] lg:dark:border-white/10 lg:dark:bg-zinc-900"
           >
-            <div class="hidden items-center justify-between px-2 lg:flex">
-              <Logo />
+            <div class="hidden justify-end px-2 lg:flex">
               <SidebarToggle action="close" />
             </div>
             <Navigation />

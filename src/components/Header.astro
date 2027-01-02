@@ -1,6 +1,5 @@
 ---
 import Button from "./Button.astro";
-import Logo from "./Logo.astro";
 import SearchButton from "./SearchButton.astro";
 import SidebarToggle from "./SidebarToggle.astro";
 import ThemeToggle from "./ThemeToggle.astro";
@@ -20,10 +19,8 @@ const links = [
   <div class="absolute inset-x-0 top-full h-px bg-zinc-900/7.5 dark:bg-white/7.5"></div>
   {/* As wide as the page below it, so both have the same edges. */}
   <div class="mx-auto flex h-full items-center justify-between gap-12 lg:max-w-5xl">
-    {/* With an open sidebar the logo is in there. */}
-    <div class="flex items-center gap-3 lg:sidebar-open:hidden">
-      {/* Phones reach the home page from the menu. */}
-      <div class="hidden sm:flex"><Logo /></div>
+    {/* An open sidebar has its own button. */}
+    <div class="flex items-center lg:sidebar-open:hidden">
       <SidebarToggle action="open" />
       <button
         type="button"
