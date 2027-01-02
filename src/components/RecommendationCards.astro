@@ -1,14 +1,18 @@
 ---
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
+import CardPattern from "./CardPattern.astro";
 import { linkedin, recommendations } from "~config";
 ---
 
 <ul class="not-prose grid grid-cols-1 gap-8 lg:grid-cols-2">
   {
-    recommendations.map(({ name, title, relation, date, quote, photo }) => (
-      <li class="group relative flex rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-900/7.5 transition duration-300 ring-inset hover:shadow-md hover:shadow-zinc-900/5 hover:ring-emerald-500/60 has-focus-visible:ring-2 has-focus-visible:ring-emerald-500 dark:bg-white/2.5 dark:ring-white/10 dark:hover:shadow-black/5 dark:hover:ring-emerald-400/60">
-        <figure class="flex flex-auto flex-col">
+    recommendations.map(({ name, title, relation, date, quote, photo }, i) => (
+      <li class="group relative flex rounded-2xl bg-zinc-50 transition duration-300 hover:shadow-md hover:shadow-zinc-900/5 dark:bg-white/2.5 dark:hover:shadow-black/5">
+        <CardPattern id={`recommendation-${i}`} index={i} />
+        {/* Over the light, which would hide a border on the card itself. */}
+        <div class="absolute inset-0 rounded-2xl ring-1 ring-transparent transition duration-300 ring-inset group-hover:ring-emerald-500/60 group-has-focus-visible:ring-2 group-has-focus-visible:ring-emerald-500 dark:group-hover:ring-emerald-400/60" />
+        <figure class="relative flex flex-auto flex-col p-6">
           <figcaption class="flex items-center gap-3">
             <Image src={photo} alt="" width={48} densities={[1, 2, 3]} class="size-12 flex-none rounded-full ring-1 ring-zinc-900/10 dark:ring-white/10" />
             <div class="min-w-0">

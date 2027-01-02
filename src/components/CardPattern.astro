@@ -1,0 +1,45 @@
+---
+import GridPattern from "./GridPattern.astro";
+
+interface Props {
+  /** Has to be unique on the page. */
+  id: string;
+  /** Picks the grid, so cards next to each other look different. */
+  index: number;
+}
+
+const { id, index } = Astro.props;
+const patterns = [
+  { y: 16, squares: [[0, 1], [1, 3]] },
+  { y: -6, squares: [[-1, 2], [1, 3]] },
+  { y: 32, squares: [[0, 2], [1, 4]] },
+  { y: 22, squares: [[0, 1]] },
+];
+const pattern = patterns[index % patterns.length];
+const patternClass = "absolute inset-x-0 inset-y-[-30%] h-[160%] w-full skew-y-[-18deg]";
+const spotlight =
+  "absolute inset-0 rounded-2xl opacity-0 transition duration-300 group-hover:opacity-100 mask-[radial-gradient(180px_at_var(--x,0)_var(--y,0),white,transparent)]";
+---
+
+{/* The grid, light and border behind a card. The card has to be a relative group, with its content relative too. */}
+<div class="card-pattern pointer-events-none">
+  <div class="absolute inset-0 overflow-hidden rounded-2xl mask-[linear-gradient(white,transparent)] transition duration-300 group-hover:opacity-50">
+    <GridPattern id={`pattern-${id}`} x="50%" {...pattern} class={`${patternClass} fill-black/2 stroke-black/5 dark:fill-white/1 dark:stroke-white/2.5`} />
+  </div>
+  <div class={`${spotlight} bg-linear-to-r from-[#D7EDEA] to-[#F4FBDF] dark:from-[#202D2E] dark:to-[#303428]`} />
+  <div class={`${spotlight} overflow-hidden mix-blend-overlay`}>
+    <GridPattern id={`pattern-${id}-hover`} x="50%" {...pattern} class={`${patternClass} fill-black/50 stroke-black/70 dark:fill-white/2.5 dark:stroke-white/10`} />
+  </div>
+  <div class="absolute inset-0 rounded-2xl ring-1 ring-zinc-900/7.5 ring-inset group-hover:ring-zinc-900/10 dark:ring-white/10 dark:group-hover:ring-white/20" />
+</div>
+
+<script>
+  // The light in a card follows the pointer.
+  for (const { parentElement: card } of document.querySelectorAll(".card-pattern")) {
+    card?.addEventListener("pointermove", ({ clientX, clientY }) => {
+      const { left, top } = card.getBoundingClientRect();
+      card.style.setProperty("--x", `${clientX - left}px`);
+      card.style.setProperty("--y", `${clientY - top}px`);
+    });
+  }
+</script>

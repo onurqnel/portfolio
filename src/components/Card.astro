@@ -1,19 +1,25 @@
 ---
 import { Icon } from "astro-icon/components";
+import CardPattern from "./CardPattern.astro";
 
 interface Props {
   id: string;
   icon: string;
   title: string;
+  /** Picks the grid behind the card. */
+  pattern: number;
 }
 
-const { id, icon, title } = Astro.props;
+const { id, icon, title, pattern } = Astro.props;
 ---
 
-<section aria-labelledby={id} class="flex flex-col rounded-2xl bg-zinc-50 p-6 ring-1 ring-zinc-900/7.5 ring-inset dark:bg-white/2.5 dark:ring-white/10">
-  <h3 id={id} class="flex items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-white">
-    <Icon name={icon} class="size-5 flex-none text-emerald-700 dark:text-emerald-400" />
-    {title}
-  </h3>
-  <slot />
+<section aria-labelledby={id} class="group relative flex flex-col rounded-2xl bg-zinc-50 dark:bg-white/2.5">
+  <CardPattern id={id} index={pattern} />
+  <div class="relative flex flex-auto flex-col p-6">
+    <h3 id={id} class="flex items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-white">
+      <Icon name={icon} class="size-5 flex-none text-emerald-700 dark:text-emerald-400" />
+      {title}
+    </h3>
+    <slot />
+  </div>
 </section>

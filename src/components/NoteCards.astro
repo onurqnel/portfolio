@@ -1,5 +1,5 @@
 ---
-import GridPattern from "./GridPattern.astro";
+import CardPattern from "./CardPattern.astro";
 import NoteArt from "./NoteArt.astro";
 import { getNotes } from "~config/navigation";
 
@@ -10,64 +10,32 @@ interface Props {
 
 const { as: Heading = "h3" } = Astro.props as Props;
 const notes = await getNotes();
-const patterns = [
-  { y: 16, squares: [[0, 1], [1, 3]] },
-  { y: -6, squares: [[-1, 2], [1, 3]] },
-  { y: 32, squares: [[0, 2], [1, 4]] },
-  { y: 22, squares: [[0, 1]] },
-];
-const patternClass = "absolute inset-x-0 inset-y-[-30%] h-[160%] w-full skew-y-[-18deg]";
-const spotlight =
-  "absolute inset-0 rounded-2xl opacity-0 transition duration-300 group-hover:opacity-100 mask-[radial-gradient(180px_at_var(--x,0)_var(--y,0),white,transparent)]";
 ---
 
 {/* Four in a row only where the column itself is wide enough, not the window. */}
 <div class="not-prose @container">
 <ul class="grid grid-cols-1 gap-8 sm:grid-cols-2 @min-[54rem]:grid-cols-4">
   {
-    notes.map(({ slug, data }, i) => {
-      const pattern = patterns[i % patterns.length];
-      return (
-        <li class="note-card group @container relative flex rounded-2xl bg-zinc-50 transition-shadow hover:shadow-md hover:shadow-zinc-900/5 dark:bg-white/2.5 dark:hover:shadow-black/5">
-          <div class="pointer-events-none">
-            <div class="absolute inset-0 overflow-hidden rounded-2xl mask-[linear-gradient(white,transparent)] transition duration-300 group-hover:opacity-50">
-              <GridPattern id={`note-${slug}`} x="50%" {...pattern} class={`${patternClass} fill-black/2 stroke-black/5 dark:fill-white/1 dark:stroke-white/2.5`} />
-            </div>
-            <div class={`${spotlight} bg-linear-to-r from-[#D7EDEA] to-[#F4FBDF] dark:from-[#202D2E] dark:to-[#303428]`} />
-            <div class={`${spotlight} overflow-hidden mix-blend-overlay`}>
-              <GridPattern id={`note-${slug}-hover`} x="50%" {...pattern} class={`${patternClass} fill-black/50 stroke-black/70 dark:fill-white/2.5 dark:stroke-white/10`} />
-            </div>
+    notes.map(({ slug, data }, i) => (
+      <li class="note-card group @container relative flex rounded-2xl bg-zinc-50 transition-shadow hover:shadow-md hover:shadow-zinc-900/5 dark:bg-white/2.5 dark:hover:shadow-black/5">
+        <CardPattern id={slug} index={i} />
+        <NoteArt slug={slug} />
+        <div class="relative grow rounded-2xl px-4 pt-16 pb-4">
+          <div class="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-900/5 ring-1 ring-zinc-900/25 backdrop-blur-[2px] transition duration-300 group-hover:bg-white/50 group-hover:ring-zinc-900/25 dark:bg-white/7.5 dark:ring-white/15 dark:group-hover:bg-emerald-300/10 dark:group-hover:ring-emerald-400">
+            <svg viewBox="0 0 20 20" aria-hidden="true" class="h-5 w-5 fill-zinc-700/10 stroke-zinc-700 transition-colors duration-300 group-hover:stroke-zinc-900 dark:fill-white/10 dark:stroke-zinc-400 dark:group-hover:fill-emerald-300/10 dark:group-hover:stroke-emerald-400">
+              <path fill="none" stroke-linecap="round" stroke-linejoin="round" d="m10 5.5-7.5-3v12l7.5 3m0-12 7.5-3v12l-7.5 3m0-12v12" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m17.5 2.5-7.5 3v12l7.5-3v-12Z" />
+            </svg>
           </div>
-          <div class="absolute inset-0 rounded-2xl ring-1 ring-zinc-900/7.5 ring-inset group-hover:ring-zinc-900/10 dark:ring-white/10 dark:group-hover:ring-white/20" />
-          <NoteArt slug={slug} />
-          <div class="relative grow rounded-2xl px-4 pt-16 pb-4">
-            <div class="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-900/5 ring-1 ring-zinc-900/25 backdrop-blur-[2px] transition duration-300 group-hover:bg-white/50 group-hover:ring-zinc-900/25 dark:bg-white/7.5 dark:ring-white/15 dark:group-hover:bg-emerald-300/10 dark:group-hover:ring-emerald-400">
-              <svg viewBox="0 0 20 20" aria-hidden="true" class="h-5 w-5 fill-zinc-700/10 stroke-zinc-700 transition-colors duration-300 group-hover:stroke-zinc-900 dark:fill-white/10 dark:stroke-zinc-400 dark:group-hover:fill-emerald-300/10 dark:group-hover:stroke-emerald-400">
-                <path fill="none" stroke-linecap="round" stroke-linejoin="round" d="m10 5.5-7.5-3v12l7.5 3m0-12 7.5-3v12l-7.5 3m0-12v12" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="m17.5 2.5-7.5 3v12l7.5-3v-12Z" />
-              </svg>
-            </div>
-            <Heading class="mt-4 text-sm/7 font-semibold text-zinc-900 dark:text-white">
-              <a href={`/posts/${slug}/`}>
-                <span class="absolute inset-0 rounded-2xl" />
-                {data.title}
-              </a>
-            </Heading>
-          </div>
-        </li>
-      );
-    })
+          <Heading class="mt-4 text-sm/7 font-semibold text-zinc-900 dark:text-white">
+            <a href={`/posts/${slug}/`}>
+              <span class="absolute inset-0 rounded-2xl" />
+              {data.title}
+            </a>
+          </Heading>
+        </div>
+      </li>
+    ))
   }
 </ul>
 </div>
-
-<script>
-  // The light in a card follows the pointer.
-  for (const card of document.querySelectorAll<HTMLElement>(".note-card")) {
-    card.addEventListener("pointermove", ({ clientX, clientY }) => {
-      const { left, top } = card.getBoundingClientRect();
-      card.style.setProperty("--x", `${clientX - left}px`);
-      card.style.setProperty("--y", `${clientY - top}px`);
-    });
-  }
-</script>
