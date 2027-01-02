@@ -11,12 +11,13 @@ const patterns = [
 
 {/* Pictures, because Firefox drew the live masks, blend and blur again on every frame of a scroll.
     To change the pattern, edit the live version in b135efc and take a screenshot of it in each theme at 2x.
+    Since then it grew from 400px to 540px: the fades and the white shape are stretched, the grid is not.
     PNG, because Astro drops the 2x size when the source already has the output format. */}
 <div class="absolute inset-0 -z-10 mx-0 max-w-none overflow-hidden">
   {/* Lazy, so the picture of the other theme is not downloaded. */}
   {
     patterns.map(({ src, class: theme }) => (
-      <Image src={src} alt="" width={1300} densities={[1, 2]} quality={100} loading="lazy" class={`absolute top-0 left-1/2 -ml-152 h-100 w-325 max-w-none ${theme}`} />
+      <Image src={src} alt="" width={1300} densities={[1, 2]} quality={100} loading="lazy" class={`absolute top-0 left-1/2 -ml-152 h-135 w-325 max-w-none ${theme}`} />
     ))
   }
 </div>
